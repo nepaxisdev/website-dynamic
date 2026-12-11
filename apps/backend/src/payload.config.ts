@@ -163,8 +163,9 @@ export default buildConfig({
                   secretAccessKey: process.env.PRIVATE_S3_SECRET_ACCESS_KEY!,
                 },
                 region: process.env.PRIVATE_S3_REGION!,
-                forcePathStyle: false,
-                // ... Other S3 configuration
+                // Only for S3-compatible hosts (R2, Spaces, MinIO); AWS S3 leaves this unset
+                ...(process.env.PRIVATE_S3_ENDPOINT && { endpoint: process.env.PRIVATE_S3_ENDPOINT }),
+                forcePathStyle: process.env.PRIVATE_S3_FORCE_PATH_STYLE === 'true',
               },
             }),
           ]
