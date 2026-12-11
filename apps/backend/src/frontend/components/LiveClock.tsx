@@ -72,8 +72,11 @@ export function LiveClock({ timeZone, label }: { timeZone: string; label: string
 
   return (
     <p className="clock" aria-label={now ? `Local time in ${label}: ${now.hrs}:${now.mins} ${now.ampm}` : `Local time in ${label}`}>
-      <FlipUnit value={now?.hrs} className="clock__hrs" />
-      <FlipUnit value={now?.mins} className="clock__mins" />
+      <span className="clock__time">
+        <FlipUnit value={now?.hrs} className="clock__hrs" />
+        <span className="clock__sep">:</span>
+        <FlipUnit value={now?.mins} className="clock__mins" />
+      </span>
       <FlipUnit value={now?.secs} className="clock__secs" />
       <span className="clock__ampm">{now?.ampm ?? 'am'}</span>
     </p>

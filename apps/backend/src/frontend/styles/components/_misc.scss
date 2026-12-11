@@ -141,8 +141,8 @@
   // Hours / minutes / seconds each animate on their own (GSAP in LiveClock); clip so digits slide in and out of the box
   &__unit { display: inline-block; overflow: hidden; color: var(--clr-primary-700); font-variant-numeric: tabular-nums; }
   &__face { display: inline-block; min-width: 2ch; text-align: center; }
-  &__hrs { background: var(--clr-accent); }
-  &__mins { background: var(--clr-primary-300); }
+  // Hours and minutes share one accent box, each digit pair animating on its own
+  &__time { display: inline-flex; background: var(--clr-accent); color: var(--clr-primary-700); font-variant-numeric: tabular-nums; }
   &__secs { background: var(--clr-primary-100); }
   &__ampm { background: var(--clr-primary-1000); color: var(--clr-primary-100); text-transform: lowercase; }
 }
