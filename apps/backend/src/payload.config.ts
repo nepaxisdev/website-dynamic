@@ -23,6 +23,10 @@ import { SiteSettings } from './global/SiteSetttings'
 import { TermsOfService } from './global/TermsOfService'
 import { PrivacyPolicy } from './global/PrivacyPolicy'
 import { previewUrl } from './utilities/previewUrl'
+import { adminOrigin, siteOrigin } from './utilities/hosts'
+
+// Both public origins (site + admin subdomain) may call the API with the login cookie
+const origins = [siteOrigin(), adminOrigin()].filter((o): o is string => Boolean(o))
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -55,7 +59,8 @@ export default buildConfig({
     },
   },
 
-  ...(process.env.ENV_MODE === 'prod' && { cors: [process.env.PUBLIC_CLIENT_URL ?? ''] }),
+  ...(adminOrigin() && { serverURL: adminOrigin() }),
+  ...((process.env.ENV_MODE === 'prod' || adminOrigin()) && { cors: origins, csrf: origins }),
   collections: [Users, Media, Documents, Categories, Tags, Articles, CaseStudies, Services, Contacts, SEOPages],
   globals: [SiteSettings, PrivacyPolicy, TermsOfService],
   editor: lexicalEditor({

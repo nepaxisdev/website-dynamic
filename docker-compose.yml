@@ -37,7 +37,9 @@ services:
       - PRIVATE_S3_BUCKET_NAME=${PRIVATE_S3_BUCKET_NAME}
       - PRIVATE_S3_ENDPOINT=${PRIVATE_S3_ENDPOINT}
 
-      # URLs
+      # URLs: one container serves both hosts (site + admin subdomain)
+      - PUBLIC_SITE_URL=${PUBLIC_SITE_URL:-https://nepaxis.com}
+      - PUBLIC_ADMIN_URL=${PUBLIC_ADMIN_URL:-https://admin.nepaxis.com}
       - PUBLIC_API_URL=${PUBLIC_API_URL}
       - PAYLOAD_PUBLIC_SERVER_URL=${PUBLIC_API_URL}
     restart: unless-stopped

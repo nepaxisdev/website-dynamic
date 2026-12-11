@@ -1,13 +1,10 @@
+import { siteOrigin } from '@/utilities/hosts'
 const dateFmt = new Intl.DateTimeFormat('en-US', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Dubai' })
 
 export const formatDate = (iso?: string | null) => (iso ? dateFmt.format(new Date(iso)) : '')
 
-/** Public origin of the site. Falls back to Vercel's own URLs so previews and production never share localhost links. */
-export const siteUrl = () => {
-  const vercel = process.env.VERCEL_ENV === 'production' ? process.env.VERCEL_PROJECT_PRODUCTION_URL : process.env.VERCEL_URL
-  const url = process.env.PUBLIC_SITE_URL || (vercel ? `https://${vercel}` : 'http://localhost:3000')
-  return url.replace(/\/$/, '')
-}
+/** Public origin of the site (see utilities/hosts). */
+export const siteUrl = () => siteOrigin()
 
 /** Build a query string from a base and overrides, dropping empty values. */
 export function withParams(base: Record<string, string | string[] | undefined>, overrides: Record<string, string | string[] | undefined | null>) {

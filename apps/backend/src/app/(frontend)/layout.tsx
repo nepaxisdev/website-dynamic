@@ -8,6 +8,7 @@ import { Header } from '@/frontend/components/Header'
 import { Motion } from '@/frontend/components/Motion'
 import { PreviewBar } from '@/frontend/components/PreviewBar'
 import { siteUrl } from '@/frontend/lib/format'
+import { adminOrigin } from '@/utilities/hosts'
 import { NAV_LINKS, getSite } from '@/frontend/lib/site'
 
 const generalSans = localFont({
@@ -60,7 +61,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
           </main>
           <Footer site={site} />
         </Motion>
-        {preview && <PreviewBar serverURL={siteUrl()} />}
+        {preview && <PreviewBar serverURL={adminOrigin() ?? siteUrl()} />}
       </body>
     </html>
   )
