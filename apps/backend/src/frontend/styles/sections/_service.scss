@@ -2,7 +2,7 @@
 
 .page-hero {
   padding-bottom: clamp(40px, 4.4vw, 64px);
-  &__inner { display: flex; flex-direction: column; gap: 16px; max-width: 744px; }
+  &__inner { display: flex; flex-direction: column; gap: 16px; }
 }
 
 .service-hero {
