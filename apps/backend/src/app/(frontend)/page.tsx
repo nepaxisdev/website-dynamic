@@ -115,7 +115,7 @@ export default async function HomePage() {
       </section>
 
       {/* Comparison */}
-      <section className="section section--line-bottom-light compare" data-theme="light">
+      <section className="section section--line-bottom compare" data-theme="light">
         <div className="container">
           <div className="compare__head">
             <div className="stack" style={{ gap: 16 }}>
