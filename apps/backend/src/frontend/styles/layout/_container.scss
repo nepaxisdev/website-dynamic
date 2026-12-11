@@ -18,6 +18,7 @@
   &--line-top { border-top: 1px solid var(--clr-primary-300); }
   &--line-bottom { border-bottom: 1px solid var(--clr-primary-300); }
   &--line-bottom-light { border-bottom: 1px solid var(--clr-primary-200); }
+  &--flush-top { padding-top: 0; }
 
   &__head {
     display: flex;

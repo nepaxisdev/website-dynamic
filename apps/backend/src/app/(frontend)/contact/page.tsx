@@ -103,7 +103,7 @@ export default async function ContactPage() {
         </div>
       </section>
 
-      <FaqSection title="Before you get in touch" items={faq} />
+      <FaqSection title="Before you get in touch" items={faq} className="section--flush-top" />
     </>
   )
 }
