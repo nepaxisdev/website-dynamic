@@ -1,0 +1,16 @@
+@use '../abstracts' as *;
+
+.cta {
+  &__inner {
+    display: grid;
+    gap: 48px;
+    align-items: start;
+    @include up($bp-lg) {
+      grid-template-columns: minmax(0, 635px) minmax(0, 526px);
+      justify-content: space-between;
+    }
+  }
+  &__copy { display: flex; flex-direction: column; gap: 24px; }
+  &__text { font-weight: 500; }
+  &__wa { align-self: flex-start; }
+}

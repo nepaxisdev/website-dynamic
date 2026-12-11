@@ -1,0 +1,30 @@
+@use '../abstracts' as *;
+
+// Contact page
+.contact-hero__inner {
+  display: grid;
+  gap: 48px;
+  @include up($bp-lg) { grid-template-columns: minmax(0, 635px) minmax(0, 526px); justify-content: space-between; align-items: start; }
+}
+.office-grid { display: grid; gap: 20px; @include up($bp-md) { grid-template-columns: repeat(2, 1fr); } @include up($bp-xl) { grid-template-columns: repeat(4, 1fr); } }
+.office-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: var(--clr-primary-100);
+  border: 1px solid var(--clr-primary-300);
+  min-height: 220px;
+  a { text-decoration: underline; text-underline-offset: 3px; @include hover { color: var(--clr-accent-dark); } }
+  address { color: var(--clr-primary-500); line-height: 1.4; }
+  &--dark { background: var(--clr-primary-700); color: var(--clr-primary-100); border-color: var(--clr-primary-600); address { color: var(--clr-primary-300); } }
+}
+
+// Legal pages
+.legal {
+  &__inner { max-width: 860px; margin-inline: auto; }
+  &__meta { color: var(--clr-primary-500); margin-top: 12px; }
+}
+
+// 404
+.not-found { min-height: 60vh; display: grid; place-items: center; text-align: center; .stack { gap: 24px; align-items: center; } }

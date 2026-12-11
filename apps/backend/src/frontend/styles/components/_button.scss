@@ -1,0 +1,91 @@
+@use '../abstracts' as *;
+
+.btn {
+  --btn-bg: var(--clr-accent);
+  --btn-fg: var(--clr-primary-700);
+  --btn-border: transparent;
+  --btn-bg-hover: color-mix(in srgb, var(--btn-bg) 85%, #000);
+  --btn-fg-hover: var(--btn-fg);
+
+  @include label-font;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+
+  @include hover {
+    background: var(--btn-bg-hover);
+    color: var(--btn-fg-hover);
+  }
+
+  &:disabled, &[aria-disabled='true'] {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  &__icon {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    transition: transform 0.25s ease;
+  }
+  @include hover {
+    .btn__icon--move { transform: translateX(3px); }
+  }
+
+  &--block { width: 100%; }
+
+  &--primary { /* defaults */ }
+  &--white {
+    --btn-bg: var(--clr-primary-100);
+    --btn-bg-hover: var(--clr-primary-200);
+  }
+  &--black {
+    --btn-bg: var(--clr-primary-700);
+    --btn-fg: var(--clr-primary-100);
+    --btn-bg-hover: var(--clr-primary-600);
+  }
+  &--secondary {
+    --btn-bg: var(--clr-primary-200);
+    --btn-bg-hover: var(--clr-primary-300);
+  }
+  &--outline-white {
+    --btn-bg: transparent;
+    --btn-fg: var(--clr-primary-100);
+    --btn-border: var(--clr-primary-100);
+    --btn-bg-hover: var(--clr-primary-100);
+    --btn-fg-hover: var(--clr-primary-700);
+  }
+  &--outline-black {
+    --btn-bg: transparent;
+    --btn-border: var(--clr-primary-700);
+    --btn-bg-hover: var(--clr-primary-700);
+    --btn-fg-hover: var(--clr-primary-100);
+  }
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+// Underlined text link with icon ("Back to Blog")
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 2px solid currentColor;
+  font-weight: 500;
+  @include hover { color: var(--clr-primary-500); }
+}

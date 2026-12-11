@@ -1,0 +1,165 @@
+@use '../abstracts' as *;
+
+// Header: design bar + v1 menu card (clip-path reveal)
+.site-header {
+  --hdr-bg: var(--clr-primary-700);
+  --hdr-fg: var(--clr-primary-100);
+  --hdr-border: var(--clr-primary-600);
+
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 9999;
+  height: var(--header-h);
+  background: var(--hdr-bg);
+  color: var(--hdr-fg);
+  border-bottom: 1px solid var(--hdr-border);
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+
+  &[data-theme='light'] {
+    --hdr-bg: var(--clr-primary-100);
+    --hdr-fg: var(--clr-primary-700);
+    --hdr-border: var(--clr-primary-200);
+  }
+
+  &__bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+  }
+
+  &__logo {
+    display: block;
+    width: 53px;
+    color: inherit;
+    svg { width: 100%; height: auto; }
+  }
+
+  &__actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  // The menu button follows the header theme
+  .menu-btn {
+    --btn-bg: transparent;
+    --btn-fg: var(--hdr-fg);
+    --btn-border: var(--hdr-fg);
+    --btn-bg-hover: var(--hdr-fg);
+    --btn-fg-hover: var(--hdr-bg);
+    min-width: 98px;
+  }
+
+  &__wa-label {
+    @include down($bp-sm) { display: none; }
+  }
+
+  // Open state forces the dark bar so it reads over the card
+  &.is-open {
+    --hdr-bg: var(--clr-primary-700);
+    --hdr-fg: var(--clr-primary-100);
+    --hdr-border: var(--clr-primary-600);
+  }
+}
+
+.nav {
+  &__modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    justify-content: flex-end;
+    padding-inline: var(--gutter);
+    pointer-events: none;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: color-mix(in srgb, var(--clr-primary-700) 10%, transparent);
+      backdrop-filter: blur(1rem);
+      opacity: 0;
+      transition: opacity 0.3s linear;
+      z-index: -1;
+    }
+  }
+
+  &__card {
+    --card-radius: 0.75rem;
+    --offset: calc(var(--header-h) + 1rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    width: 100%;
+    height: calc(100dvh - var(--offset) - 1rem);
+    margin-top: var(--offset);
+    padding: 2rem;
+    border-radius: var(--card-radius);
+    border: 1px solid color-mix(in srgb, var(--clr-primary-500) 50%, transparent);
+    background: var(--clr-primary-700);
+    color: var(--clr-primary-100);
+    overflow-y: auto;
+    clip-path: inset(0 0 100% 100% round var(--card-radius));
+    transition: clip-path 0.6s cubic-bezier(0.53, 0, 0, 1);
+
+    @include up($bp-md) { width: 75vw; }
+    @include up(1336px) { width: 50vw; }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__link {
+    display: block;
+    padding: 0.15em;
+    font-family: var(--ff-heading);
+    font-weight: 500;
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    transition: color 0.15s ease;
+
+    @include hover { color: var(--clr-primary-400); }
+    &[aria-current='page'] { color: var(--clr-accent); }
+  }
+
+  &__socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    a { color: var(--clr-primary-100); @include hover { color: var(--clr-accent); } }
+    svg { width: 25px; height: 25px; }
+  }
+
+  &__info {
+    display: grid;
+    gap: 1.5rem;
+    @include up($bp-lg) { grid-template-columns: 1fr 1fr; }
+
+    h3 { @include label-font; margin-bottom: 0.5rem; }
+    p, address { font-size: 0.875rem; line-height: 1.5; color: var(--clr-primary-300); }
+    a { text-decoration: underline; text-underline-offset: 3px; color: var(--clr-primary-100); }
+  }
+}
+
+.site-header.is-open {
+  .nav__modal {
+    pointer-events: auto;
+    &::before { opacity: 1; transition: opacity 0.4s linear; }
+  }
+  .nav__card { clip-path: inset(0 0 0 0 round var(--card-radius)); }
+}
+
+// Space for the fixed header
+.page-offset { padding-top: var(--header-h); }

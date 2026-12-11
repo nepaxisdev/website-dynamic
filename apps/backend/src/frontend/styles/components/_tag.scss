@@ -1,0 +1,76 @@
+@use '../abstracts' as *;
+
+// "Button/Secondary" tags from the design
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: var(--clr-primary-200);
+  color: var(--clr-primary-700);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+
+  &--green { background: var(--clr-accent); border-color: var(--clr-primary-700); }
+  &--green-plain { background: var(--clr-accent); }
+  &--outline { background: var(--clr-primary-100); border-color: var(--clr-primary-300); color: var(--clr-primary-500); }
+  &--white { background: var(--clr-primary-100); }
+  &--lg { padding: 13px 24px; }
+}
+
+a.tag, button.tag { cursor: pointer; transition: background-color 0.2s ease; }
+
+// Filter chip (blog list); a link that toggles a tag filter
+.chip {
+  @extend .tag;
+  padding: 13px 24px;
+  @include hover { background: var(--clr-primary-300); }
+
+  &[aria-current='true'] {
+    padding: 12px 12px 12px 24px;
+    background: var(--clr-accent);
+    border-color: var(--clr-primary-700);
+  }
+  &__close { width: 16px; height: 16px; }
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+// Small badge (package / starting point)
+.badge {
+  @include label-font;
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 4px 8px;
+  border-radius: 13px;
+  background: var(--clr-accent);
+  color: var(--clr-primary-700);
+}
+
+// Pill counter ("8 Articles Found")
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  background: var(--clr-primary-100);
+  font-size: 0.875rem;
+  font-weight: 500;
+  &--grey { background: var(--clr-primary-200); }
+}

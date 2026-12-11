@@ -1,0 +1,25 @@
+:root {
+  --clr-primary-100: #fff;
+  --clr-primary-200: #eaeaea;
+  --clr-primary-300: #b5b5b5;
+  --clr-primary-400: #878787;
+  --clr-primary-500: #616161;
+  --clr-primary-600: #2c2c2c;
+  --clr-primary-700: #151515;
+  --clr-primary-1000: #000;
+  --clr-bg-hover: #f5f5f5;
+  --clr-accent: #cbe896;
+  --clr-accent-dark: #89bc29;
+  --clr-accent-tint: #cbe89626;
+
+  --ff-heading: 'Epilogue Variable', 'Epilogue', system-ui, sans-serif;
+  --ff-body: var(--font-general-sans), 'General Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  // Layout
+  --page-max: 1440px;
+  --gutter: clamp(1.25rem, 5.2vw, 4.6875rem); // 20 → 75
+  --section-py: clamp(4rem, 8.9vw, 8rem); // 64 → 128
+  --stack-gap: clamp(2rem, 3.4vw, 3rem); // 32 → 48
+  --header-h: 76px;
+  --radius-pill: 50px;
+}

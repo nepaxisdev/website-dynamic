@@ -1,0 +1,33 @@
+@use '../abstracts' as *;
+
+.page-hero {
+  &__inner { display: flex; flex-direction: column; gap: 16px; max-width: 744px; }
+}
+
+.service-hero {
+  padding-block: 0;
+  overflow: hidden;
+  &__inner {
+    display: grid;
+    gap: 32px;
+    align-items: center;
+    @include up($bp-lg) { grid-template-columns: minmax(0, 635px) minmax(0, 1fr); min-height: 491px; }
+  }
+  &__copy { display: flex; flex-direction: column; gap: 24px; padding-block: var(--section-py) 0; @include up($bp-lg) { padding-block: 64px; } }
+  &__text { max-width: 417px; color: var(--clr-primary-500); }
+  &__media {
+    position: relative;
+    aspect-ratio: 710 / 491;
+    @include up($bp-lg) { margin-right: calc(-1 * var(--gutter)); }
+  }
+  &__share { position: absolute; top: 24px; right: var(--gutter); z-index: 1; background: var(--clr-primary-100); @include down($bp-lg) { display: none; } }
+}
+
+.steps__band { padding: 64px var(--gutter); border-bottom: 1px solid var(--clr-primary-600); text-align: center; }
+.steps .grid { padding-block: 0 var(--section-py); }
+
+.split-head {
+  display: grid;
+  gap: 32px;
+  @include up($bp-lg) { grid-template-columns: minmax(0, 417px) minmax(0, 855px); justify-content: space-between; }
+}

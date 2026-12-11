@@ -1,0 +1,19 @@
+const dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Dubai' })
+
+export const formatDate = (iso?: string | null) => (iso ? dateFmt.format(new Date(iso)) : '')
+
+export const siteUrl = () => (process.env.PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '')
+
+/** Build a query string from a base and overrides, dropping empty values. */
+export function withParams(base: Record<string, string | string[] | undefined>, overrides: Record<string, string | string[] | undefined | null>) {
+  const params = new URLSearchParams()
+  const merged = { ...base, ...overrides }
+  for (const [k, v] of Object.entries(merged)) {
+    if (v == null || v === '' || (Array.isArray(v) && !v.length)) continue
+    params.set(k, Array.isArray(v) ? v.join(',') : v)
+  }
+  const s = params.toString()
+  return s ? `?${s}` : ''
+}
+
+export const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v)

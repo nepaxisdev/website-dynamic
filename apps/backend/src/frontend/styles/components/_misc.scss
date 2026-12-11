@@ -1,0 +1,140 @@
+@use '../abstracts' as *;
+
+// FAQ accordion (native <details>)
+.faq {
+  width: 100%;
+  max-width: 854px;
+  margin-inline: auto;
+
+  &--wide { max-width: none; }
+
+  &__item {
+    border-bottom: 1px solid var(--clr-primary-200);
+    padding-block: 20px;
+
+    &[open] .faq__chevron { transform: rotate(180deg); }
+  }
+  &__q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.2;
+    cursor: pointer;
+    list-style: none;
+    &::-webkit-details-marker { display: none; }
+  }
+  &__chevron { flex: none; width: 20px; height: 20px; transition: transform 0.3s ease; }
+  &__a {
+    padding-top: 12px;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--clr-primary-600);
+  }
+}
+
+// Share box
+.share {
+  border: 1px solid var(--clr-primary-200);
+  align-self: flex-start;
+
+  &__head {
+    @include label-font;
+    padding: 12px;
+    border-bottom: 1px solid var(--clr-primary-200);
+  }
+  &__row { display: flex; }
+  &__btn {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    background: var(--clr-primary-100);
+    transition: background-color 0.2s ease;
+    svg { width: 20px; height: 20px; }
+    & + & { border-left: 1px solid var(--clr-primary-200); }
+    @include hover { background: var(--clr-primary-200); }
+    &[data-copied='true'] { background: var(--clr-accent); }
+  }
+
+  &--vertical {
+    .share__row { flex-direction: column; }
+    .share__btn + .share__btn { border-left: 0; border-top: 1px solid var(--clr-primary-200); }
+  }
+}
+
+// Pagination
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: var(--stack-gap);
+
+  &__pages {
+    display: flex;
+    gap: 4px;
+    list-style: none;
+    padding: 0;
+    @include down($bp-md) { display: none; }
+  }
+  &__page {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    &[aria-current='page'] { background: var(--clr-accent); }
+    @include hover { background: var(--clr-primary-300); }
+  }
+  &__gap { display: grid; place-items: center; width: 32px; height: 32px; }
+  &__prev .btn__icon { transform: rotate(180deg); }
+  &--text .btn { --btn-bg: transparent; --btn-bg-hover: var(--clr-primary-200); }
+}
+
+// Results toolbar: count + sort
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+// Bullets with green caret box
+.check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+
+  li { display: flex; align-items: center; gap: 12px; font-weight: 500; }
+  &__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 27px;
+    height: 27px;
+    background: var(--clr-primary-700);
+    color: var(--clr-accent);
+    svg { width: 12px; height: 12px; }
+  }
+}
+
+// Live clock badge
+.clock {
+  display: inline-flex;
+  font-family: var(--ff-heading);
+  font-weight: 700;
+  font-size: 1.1875rem;
+  line-height: 1;
+  span { padding: 8px 10px; }
+  &__time { background: var(--clr-accent); color: var(--clr-primary-700); font-variant-numeric: tabular-nums; }
+  &__ampm { background: var(--clr-primary-1000); color: var(--clr-primary-100); text-transform: lowercase; }
+}
