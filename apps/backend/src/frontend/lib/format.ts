@@ -1,4 +1,4 @@
-const dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Dubai' })
+const dateFmt = new Intl.DateTimeFormat('en-US', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Dubai' })
 
 export const formatDate = (iso?: string | null) => (iso ? dateFmt.format(new Date(iso)) : '')
 

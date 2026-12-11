@@ -19,11 +19,12 @@ export function Tag({ variant = 'grey', large, href, className, children }: Prop
 }
 
 /** Filter chip: a link that toggles a filter. Active chips show a close icon. */
-export function Chip({ href, active, children }: { href: string; active?: boolean; children: ReactNode }) {
+export function Chip({ href, active, removable = true, children }: { href: string; active?: boolean; removable?: boolean; children: ReactNode }) {
   return (
-    <Link href={href} className="chip" aria-current={active ? 'true' : undefined} scroll={false}>
+    <Link href={href} className="chip" aria-current={active ? 'true' : undefined}
+      data-removable={active && removable ? 'true' : undefined} scroll={false}>
       <span>{children}</span>
-      {active && <Icon name="close-small" className="chip__close" />}
+      {active && removable && <Icon name="close-small" className="chip__close" />}
     </Link>
   )
 }

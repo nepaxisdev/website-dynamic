@@ -37,7 +37,7 @@ export const getCategories = cache(() =>
 
 export const getTags = cache(() =>
   safe<Tag[]>(
-    async () => (await (await getClient()).find({ collection: 'tags', limit: 200, sort: 'name', depth: 0 })).docs,
+    async () => (await (await getClient()).find({ collection: 'tags', limit: 200, sort: 'createdAt', depth: 0 })).docs,
     [],
   ),
 )

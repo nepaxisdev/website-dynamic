@@ -21,29 +21,39 @@
     @include up($bp-lg) { grid-template-columns: minmax(0, 526px) minmax(0, 654px); justify-content: space-between; }
   }
   &__copy { display: flex; flex-direction: column; gap: 24px; }
-  &__sub { max-width: 417px; line-height: 1.35; color: var(--clr-primary-500); }
+  &__sub { max-width: 417px; line-height: 1.35; }
   &__media { aspect-ratio: 654 / 368; overflow: hidden; background: var(--clr-primary-200); }
   .share { max-width: 100%; overflow-x: auto; }
 }
 
 .article-body {
-  padding-block: 0 var(--section-py);
+  padding-block: 0;
+  border-block: 1px solid var(--clr-primary-200);
   &__grid {
     display: grid;
     gap: 48px;
-    @include up($bp-xl) { grid-template-columns: 108px minmax(0, 753px) minmax(0, 429px); gap: 0; }
+    @include up($bp-xl) {
+      grid-template-columns: 108px minmax(0, 753px) minmax(0, 429px);
+      gap: 0;
+      > * { border-left: 1px solid var(--clr-primary-200); }
+      > :last-child { border-right: 1px solid var(--clr-primary-200); }
+    }
   }
-  &__rail { display: none; @include up($bp-xl) { display: block; } .share { position: sticky; top: calc(var(--header-h) + 128px); } }
+  &__rail {
+    display: none;
+    @include up($bp-xl) { display: flex; justify-content: flex-end; padding-top: 300px; }
+    .share { position: sticky; top: calc(var(--header-h) + 200px); border-right: 0; }
+  }
   &__content {
-    padding-top: clamp(32px, 6vw, 128px);
-    @include up($bp-xl) { padding-inline: 48px; border-inline: 1px solid var(--clr-primary-200); }
+    padding-block: clamp(32px, 6vw, 128px);
+    @include up($bp-xl) { padding-inline: 48px; }
   }
   &__aside {
     display: flex;
     flex-direction: column;
     gap: 48px;
-    padding-top: clamp(32px, 6vw, 128px);
-    @include up($bp-xl) { padding-left: 24px; }
+    padding-block: clamp(32px, 6vw, 128px);
+    @include up($bp-xl) { padding-inline: 24px; }
   }
 }
 

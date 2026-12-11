@@ -3,6 +3,7 @@
 // Responsive grids used by card lists
 .grid {
   display: grid;
+  > * { min-width: 0; }
   gap: 20px;
   grid-template-columns: 1fr;
 
@@ -58,9 +59,9 @@
     padding: 24px;
     flex: 1;
   }
+  &__text { display: flex; flex-direction: column; gap: 8px; }
   &__title { @include line-clamp(2); }
   &__excerpt {
-    color: var(--clr-primary-500);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -163,8 +164,9 @@
     list-style: none;
     font-size: 0.875rem;
     li { display: flex; gap: 6px; align-items: flex-start; }
-    svg { flex: none; width: 16px; height: 16px; }
+    svg { flex: none; width: 16px; height: 16px; color: var(--clr-accent-dark); }
   }
+  &__inc { display: flex; flex-direction: column; gap: 8px; }
 
   &--tall { min-height: 567px; }
   &--highlight { outline: 1px solid var(--clr-primary-700); }

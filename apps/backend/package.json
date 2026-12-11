@@ -19,7 +19,8 @@
     "migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate",
     "migrate:create": "cross-env NODE_OPTIONS=--no-deprecation payload migrate:create",
     "seed:admin": "payload run src/seeds/admin.ts",
-    "seed:settings": "payload run src/seeds/site-settings.ts"
+    "seed:settings": "payload run src/seeds/site-settings.ts",
+    "seed:v2": "payload run src/seeds/v2-content.ts"
   },
   "dependencies": {
     "cross-env": "^7.0.3",

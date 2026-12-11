@@ -76,3 +76,50 @@ export const AI_SERVICE_DETAIL = {
     bullets: ['Bottleneck and ROI feasibility check', 'Recommended tech stack and architecture approach', 'Ballpark timeline and fixed-scope estimate'],
   },
 }
+
+export type ServiceDetail = ServiceSummary & {
+  id?: number
+  heroTitle: string
+  heroDescription: string
+  deliverables: { title: string; description: string; keyDeliverable?: string | null }[]
+  stepsHeading: string
+  steps: { unit: string; value: string; title: string; description: string }[]
+  packagesHeading: string
+  packages: { badge: string; title: string; description: string; includes: string[]; billingNote?: string | null; highlighted?: boolean | null; buttonLabel?: string | null }[]
+  faqs: { question: string; answer: string }[]
+  cta: { heading?: string | null; text?: string | null; bullets: string[] }
+}
+
+/** Normalises a CMS service (or design fallback) into what the detail page renders. */
+export function toDetail(s: Service | null, slug: string): ServiceDetail | null {
+  if (s) {
+    return {
+      ...toSummary(s),
+      id: s.id,
+      heroTitle: s.heroTitle || s.title,
+      heroDescription: s.heroDescription,
+      deliverables: s.deliverables ?? [],
+      stepsHeading: s.stepsHeading || 'How we work',
+      steps: s.steps ?? [],
+      packagesHeading: s.packagesHeading || 'Pre-Built Packages for Easy Start',
+      packages: (s.packages ?? []).map((p) => ({ ...p, includes: (p.includes ?? []).map((i) => i.item) })),
+      faqs: s.faqs ?? [],
+      cta: { heading: s.cta?.heading, text: s.cta?.text, bullets: (s.cta?.bullets ?? []).map((b) => b.item) },
+    }
+  }
+  const base = SERVICE_FALLBACKS.find((f) => f.slug === slug)
+  if (!base) return null
+  if (base.illustration === 'ai') return { ...base, ...AI_SERVICE_DETAIL }
+  return {
+    ...base,
+    heroTitle: base.title,
+    heroDescription: base.shortDescription,
+    deliverables: [],
+    stepsHeading: '',
+    steps: [],
+    packagesHeading: '',
+    packages: [],
+    faqs: [],
+    cta: { bullets: [] },
+  }
+}

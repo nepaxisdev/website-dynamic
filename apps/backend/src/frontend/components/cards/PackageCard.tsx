@@ -24,9 +24,11 @@ export function PackageCard({ badge, title, description, includes, note, from, p
         <Badge>{badge}</Badge>
         <h3 className="t-title">{title}</h3>
         <p className="package-card__desc">{description}</p>
+      </div>
+      <div className="package-card__bottom">
         {includes && includes.length > 0 && (
-          <>
-            <p className="t-label c-grey">Includes</p>
+          <div className="package-card__inc">
+            <p className="t-small">Includes</p>
             <ul className="package-card__includes">
               {includes.map((item) => (
                 <li key={item}>
@@ -35,10 +37,8 @@ export function PackageCard({ badge, title, description, includes, note, from, p
                 </li>
               ))}
             </ul>
-          </>
+          </div>
         )}
-      </div>
-      <div className="package-card__bottom">
         {note && <p className="t-note">{note}</p>}
         {price && (
           <div>
