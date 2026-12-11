@@ -18,11 +18,15 @@
   &__copy { display: flex; flex-direction: column; gap: 24px; padding-block: var(--section-py) 0; @include up($bp-lg) { padding-block: 64px; } }
   &__text { max-width: 417px; }
   &__media {
+    // Distance from the container's content edge to the screen edge
+    --bleed: calc(var(--gutter) + max(0px, (100vw - var(--page-max)) / 2));
     position: relative;
     aspect-ratio: 710 / 491;
-    @include up($bp-lg) { margin-right: calc(-1 * var(--gutter)); }
+    // Desktop: the image runs to the right edge of the screen; the section clips any scrollbar overshoot
+    @include up($bp-lg) { margin-right: calc(-1 * var(--bleed)); aspect-ratio: auto; align-self: stretch; min-height: 491px; }
   }
-  &__share { position: absolute; top: 24px; right: var(--gutter); z-index: 1; background: var(--clr-primary-100); @include down($bp-lg) { display: none; } }
+  // Share stays aligned with the container's right edge
+  &__share { position: absolute; top: 24px; right: var(--bleed); z-index: 1; background: var(--clr-primary-100); @include down($bp-lg) { display: none; } }
 }
 
 .steps__band { padding-block: 64px; border-bottom: 1px solid var(--clr-primary-600); h2 { max-width: 635px; } }
