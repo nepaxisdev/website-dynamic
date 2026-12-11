@@ -54,7 +54,7 @@
   background: var(--clr-primary-700);
   color: var(--clr-primary-200);
   border-top: 1px solid var(--clr-primary-600);
-  &__frame { border-inline: 1px solid var(--clr-primary-600); }
+  &__frame { padding-inline: 0; border-inline: 1px solid var(--clr-primary-600); }
   &__label { display: grid; place-items: center; height: 36px; margin: 0; border-bottom: 1px solid var(--clr-primary-600); }
   &__viewport {
     overflow: hidden;
