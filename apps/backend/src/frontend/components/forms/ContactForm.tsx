@@ -23,6 +23,7 @@ export function ContactForm({ variant = 'consultation', services, submitLabel = 
   const [state, action, pending] = useActionState(submitContact, initial)
   const pathname = usePathname()
   const e = state.errors ?? {}
+  const v = state.values ?? {}
   // Make sure the page's own service is always selectable, even if its title differs from the list.
   const options = defaultService && !services.some((o) => o.value === defaultService) ? [{ value: defaultService, label: defaultService }, ...services] : services
 
@@ -36,14 +37,14 @@ export function ContactForm({ variant = 'consultation', services, submitLabel = 
   }
 
   return (
-    <form action={action} className="form-card" noValidate>
+    <form key={state.ts ?? 0} action={action} className="form-card" noValidate>
       <div className="form-card__fields">
-        <TextField label="Your Name" name="fullName" autoComplete="name" required error={e.fullName} />
-        <TextField label="Company" name="company" autoComplete="organization" error={e.company} />
-        {variant !== 'consultation' && <TextField label="Work Email" name="email" type="email" autoComplete="email" error={e.email} />}
-        <TextField label="Phone or WhatsApp" name="phone" type="tel" autoComplete="tel" error={e.phone} />
-        <SelectField label={variant === 'technical' ? 'Service' : 'What do you need help with?'} name="service" options={options} defaultValue={defaultService ?? ''} />
-        {variant !== 'consultation' && <TextAreaField label="Specifics" name="message" rows={4} error={e.message} />}
+        <TextField label="Your Name" name="fullName" defaultValue={v.fullName} autoComplete="name" required error={e.fullName} />
+        <TextField label="Company" name="company" defaultValue={v.company} autoComplete="organization" error={e.company} />
+        {variant !== 'consultation' && <TextField label="Work Email" name="email" defaultValue={v.email} type="email" autoComplete="email" error={e.email} />}
+        <TextField label="Phone or WhatsApp" name="phone" defaultValue={v.phone} type="tel" autoComplete="tel" error={e.phone} />
+        <SelectField label={variant === 'technical' ? 'Service' : 'What do you need help with?'} name="service" options={options} defaultValue={v.service ?? defaultService ?? ''} />
+        {variant !== 'consultation' && <TextAreaField label="Specifics" name="message" defaultValue={v.message} rows={4} error={e.message} />}
         <input type="hidden" name="sourcePage" value={pathname} />
         <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px' }}>
           <label>
