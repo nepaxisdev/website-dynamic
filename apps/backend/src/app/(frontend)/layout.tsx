@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
+import { draftMode } from 'next/headers'
 import '@fontsource-variable/epilogue/wght.css'
 import '@/frontend/styles/main.scss'
 import { Footer } from '@/frontend/components/Footer'
 import { Header } from '@/frontend/components/Header'
 import { Motion } from '@/frontend/components/Motion'
+import { PreviewBar } from '@/frontend/components/PreviewBar'
 import { siteUrl } from '@/frontend/lib/format'
 import { NAV_LINKS, getSite } from '@/frontend/lib/site'
 
@@ -36,6 +38,7 @@ export const viewport: Viewport = { themeColor: '#151515' }
 
 export default async function FrontendLayout({ children }: { children: React.ReactNode }) {
   const site = await getSite()
+  const { isEnabled: preview } = await draftMode()
   return (
     <html lang="en" className={generalSans.variable}>
       <body>
@@ -57,6 +60,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
           </main>
           <Footer site={site} />
         </Motion>
+        {preview && <PreviewBar serverURL={siteUrl()} />}
       </body>
     </html>
   )

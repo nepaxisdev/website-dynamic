@@ -22,6 +22,7 @@ import { Documents } from './collections/Documents'
 import { SiteSettings } from './global/SiteSetttings'
 import { TermsOfService } from './global/TermsOfService'
 import { PrivacyPolicy } from './global/PrivacyPolicy'
+import { previewUrl } from './utilities/previewUrl'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -41,6 +42,16 @@ export default buildConfig({
     },
     importMap: {
       baseDir: path.resolve(dirname),
+    },
+    // Live Preview: the site opens beside the editor and refreshes on every save
+    livePreview: {
+      url: ({ data, collectionConfig }) => previewUrl(collectionConfig?.slug, data?.slug),
+      collections: ['articles', 'case-studies', 'services'],
+      breakpoints: [
+        { label: 'Mobile', name: 'mobile', width: 390, height: 844 },
+        { label: 'Tablet', name: 'tablet', width: 768, height: 1024 },
+        { label: 'Desktop', name: 'desktop', width: 1440, height: 900 },
+      ],
     },
   },
 

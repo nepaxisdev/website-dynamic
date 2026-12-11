@@ -37,7 +37,7 @@ export default async function ContactPage() {
               WhatsApp.
             </p>
             <CheckList items={PROMISES} dark />
-            <div className="btn-row">
+            <div className="ui-btn-row">
               <Button href={site.whatsappUrl} variant="black" icon="whatsapp" iconPosition="start">
                 Message us on WhatsApp
               </Button>

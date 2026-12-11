@@ -1,6 +1,6 @@
 @use '../abstracts' as *;
 
-.btn {
+.ui-btn {
   --btn-bg: var(--clr-accent);
   --btn-fg: var(--clr-primary-700);
   --btn-border: transparent;
@@ -39,7 +39,7 @@
     transition: transform 0.25s ease;
   }
   @include hover {
-    .btn__icon--move { transform: translateX(3px); }
+    .ui-btn__icon--move { transform: translateX(3px); }
   }
 
   &--block { width: 100%; }
@@ -73,7 +73,7 @@
   }
 }
 
-.btn-row {
+.ui-btn-row {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;

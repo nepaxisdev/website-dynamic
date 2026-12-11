@@ -31,7 +31,7 @@ export default async function CaseStudiesPage({ searchParams }: { searchParams: 
             </h1>
           </div>
           <div className="toolbar">
-            <span className="pill pill--grey">
+            <span className="ui-pill ui-pill--grey">
               {result.totalDocs} {result.totalDocs === 1 ? 'Case Study' : 'Case Studies'} Found
             </span>
             <form action="/case-studies" method="get">

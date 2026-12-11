@@ -5,7 +5,7 @@
   &__inner { display: flex; flex-direction: column; gap: 36px; }
   &__title { max-width: 744px; }
   &__filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  &__filters .select { flex: 0 0 auto; }
+  &__filters .ui-select { flex: 0 0 auto; }
   &__tags { display: flex; flex-direction: column; gap: 16px; }
 }
 

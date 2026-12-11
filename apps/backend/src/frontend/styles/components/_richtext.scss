@@ -1,7 +1,7 @@
 @use '../abstracts' as *;
 
 // Article body (blog + case study). Links use the v1 accent-underline style, tuned for light backgrounds.
-.rich-text {
+.richtext {
   --rt-gap: clamp(2rem, 3.4vw, 3rem);
   font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
   line-height: 1.5;
@@ -9,7 +9,7 @@
   color: var(--clr-primary-700);
 
   > * + * { margin-top: 24px; }
-  > h2, > h3, > h4, > figure, > .rich-text__figure, > table, > blockquote { margin-top: var(--rt-gap); }
+  > h2, > h3, > h4, > figure, > .richtext__figure, > table, > blockquote { margin-top: var(--rt-gap); }
   > :first-child { margin-top: 0; }
   > h2 + *, > h3 + *, > h4 + * { margin-top: 24px; }
 
@@ -64,4 +64,4 @@
 
   hr { border: 0; border-top: 1px solid var(--clr-primary-200); margin-block: var(--rt-gap); }
 }
-.rich-text { overflow-wrap: break-word; }
+.richtext { overflow-wrap: break-word; }

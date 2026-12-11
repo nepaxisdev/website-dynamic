@@ -22,8 +22,8 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
     const media = node.value as Media | number
     if (!media || typeof media === 'number' || !media.mimeType?.startsWith('image')) return null
     return (
-      <figure className="rich-text__figure">
-        <MediaImg media={media} className="rich-text__img" sizes="(min-width: 1200px) 860px, 100vw" />
+      <figure className="richtext__figure">
+        <MediaImg media={media} className="richtext__img" sizes="(min-width: 1200px) 860px, 100vw" />
         {media.alt && <figcaption>{media.alt}</figcaption>}
       </figure>
     )
@@ -33,5 +33,5 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
 /** Lexical rich text with the design's article styles (see `_richtext.scss`). */
 export function RichText({ data, className }: { data: SerializedEditorState | null | undefined; className?: string }) {
   if (!data) return null
-  return <LexicalRichText data={data} converters={converters} className={['rich-text', className].filter(Boolean).join(' ')} />
+  return <LexicalRichText data={data} converters={converters} className={['richtext', className].filter(Boolean).join(' ')} />
 }

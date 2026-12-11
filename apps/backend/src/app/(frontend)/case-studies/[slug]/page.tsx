@@ -1,3 +1,4 @@
+import { draftMode } from 'next/headers'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -37,7 +38,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CaseStudyPage({ params }: Props) {
   const { slug } = await params
-  const study = await getCaseStudy(slug)
+  const { isEnabled: preview } = await draftMode()
+  const study = await getCaseStudy(slug, preview)
   if (!study) notFound()
 
   const service = asDoc<Service>(study.service)

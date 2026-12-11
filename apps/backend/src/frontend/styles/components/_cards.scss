@@ -126,7 +126,7 @@
     line-height: 1.3;
   }
   &__title { line-height: 1; }
-  .btn { align-self: flex-start; margin-top: 8px; }
+  .ui-btn { align-self: flex-start; margin-top: 8px; }
   @include hover {
     .service-card__bg img { transform: scale(1.03); }
   }

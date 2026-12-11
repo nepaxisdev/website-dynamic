@@ -86,7 +86,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
       <section className="results" data-theme="light" aria-live="polite">
         <div className="container">
           <div className="toolbar">
-            <span className="pill">
+            <span className="ui-pill">
               {result.totalDocs} {result.totalDocs === 1 ? 'Article' : 'Articles'} Found
             </span>
             <form action="/blog" method="get">

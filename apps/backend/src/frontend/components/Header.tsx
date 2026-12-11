@@ -85,24 +85,24 @@ export function Header({ links, whatsappUrl, socials, generalEmail, careerEmail,
           <button
             ref={btnRef}
             type="button"
-            className="btn menu-btn"
+            className="ui-btn menu-btn"
             aria-expanded={open}
             aria-controls="site-menu"
             onClick={() => setOpen((v) => !v)}
           >
             <span>{open ? 'Close' : 'Menu'}</span>
-            <Icon name={open ? 'close-small' : 'menu'} className="btn__icon" />
+            <Icon name={open ? 'close-small' : 'menu'} className="ui-btn__icon" />
           </button>
         </div>
       </div>
 
-      <div className="nav__modal" aria-hidden={!open}>
-        <div className="nav__card" id="site-menu" ref={cardRef} inert={!open}>
+      <div className="site-nav__modal" aria-hidden={!open}>
+        <div className="site-nav__card" id="site-menu" ref={cardRef} inert={!open}>
           <nav aria-label="Main">
-            <ul className="nav__list">
+            <ul className="site-nav__list">
               {links.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="nav__link" aria-current={pathname === l.href ? 'page' : undefined} onClick={close}>
+                  <Link href={l.href} className="site-nav__link" aria-current={pathname === l.href ? 'page' : undefined} onClick={close}>
                     {l.label}
                   </Link>
                 </li>
@@ -110,14 +110,14 @@ export function Header({ links, whatsappUrl, socials, generalEmail, careerEmail,
             </ul>
           </nav>
           <div>
-            <div className="nav__socials">
+            <div className="site-nav__socials">
               {(Object.entries(socials) as [SocialKey, string][]).map(([k, href]) => (
                 <a key={k} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Nepaxis on ${k}`}>
                   <Icon name={`social-${k}` as IconName} />
                 </a>
               ))}
             </div>
-            <div className="nav__info">
+            <div className="site-nav__info">
               <div>
                 <h3>Business</h3>
                 <p>

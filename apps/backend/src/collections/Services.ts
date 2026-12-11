@@ -1,3 +1,4 @@
+import { previewUrl } from '../utilities/previewUrl'
 import type { CollectionConfig } from 'payload'
 import { slugField } from 'payload'
 import { authenticated } from '../access/published'
@@ -7,6 +8,7 @@ export const SERVICE_ILLUSTRATIONS = ['ai', 'web', 'mobile', 'software', 'cloud'
 export const Services: CollectionConfig = {
   slug: 'services',
   admin: {
+    preview: (doc) => previewUrl('services', doc?.slug),
     useAsTitle: 'title',
     group: 'Content',
     defaultColumns: ['title', 'order', 'updatedAt'],

@@ -91,14 +91,15 @@ export async function getArticles({
   )
 }
 
-export const getArticle = cache((slug: string) =>
+/** `draft` (preview mode) returns the latest draft, published or not. */
+export const getArticle = cache((slug: string, draft = false) =>
   safe<Article | null>(async () => {
     const res = await (await getClient()).find({
       collection: 'articles',
-      where: { and: [publishedWhere(), { slug: { equals: slug } }] },
+      where: draft ? { slug: { equals: slug } } : { and: [publishedWhere(), { slug: { equals: slug } }] },
       limit: 1,
       depth: 2,
-      draft: false,
+      draft,
     })
     return res.docs[0] ?? null
   }, null),
@@ -137,14 +138,15 @@ export async function getCaseStudies({ page = 1, limit = 8, service, sort = 'lat
   )
 }
 
-export const getCaseStudy = cache((slug: string) =>
+/** `draft` (preview mode) returns the latest draft, published or not. */
+export const getCaseStudy = cache((slug: string, draft = false) =>
   safe<CaseStudy | null>(async () => {
     const res = await (await getClient()).find({
       collection: 'case-studies',
-      where: { and: [publishedWhere(), { slug: { equals: slug } }] },
+      where: draft ? { slug: { equals: slug } } : { and: [publishedWhere(), { slug: { equals: slug } }] },
       limit: 1,
       depth: 2,
-      draft: false,
+      draft,
     })
     return res.docs[0] ?? null
   }, null),

@@ -35,7 +35,7 @@ export default async function HomePage() {
               </h1>
               <p className="hero__sub">{HERO.sub}</p>
             </div>
-            <div className="btn-row">
+            <div className="ui-btn-row">
               <Button href={site.bookingUrl} variant="white">
                 Book a free 15-min call
               </Button>
@@ -173,14 +173,16 @@ export default async function HomePage() {
         </div>
       </section>
       <div className="band" data-theme="light">
-        <h2 className="h-section band__title" data-reveal="split">
-          {PROCESS.title}
-        </h2>
-        <p className="band__text">{PROCESS.sub}</p>
+        <div className="container">
+          <h2 className="h-section band__title" data-reveal="split">
+            {PROCESS.title}
+          </h2>
+          <p className="t-small band__text">{PROCESS.sub}</p>
+        </div>
       </div>
       <section className="section section--grey process" data-theme="light" aria-label="How we work">
         <div className="container">
-          <div className="grid grid--5 grid--tight" style={{ paddingTop: 'var(--stack-gap)' }} data-reveal="stagger">
+          <div className="process__grid" data-reveal="stagger">
             {PROCESS.steps.map((s, i) => (
               <NumCard key={s.title} index={i + 1} title={s.title} description={s.desc} />
             ))}

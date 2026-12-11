@@ -17,7 +17,7 @@ type Props = Omit<ComponentProps<'select'>, 'children'> & {
 /** Native <select> styled as the design's pill dropdown. */
 export function Select({ options, label, autoSubmit, outline, placeholder, className, onChange, ...rest }: Props) {
   return (
-    <label className={['select', outline && 'select--outline', className].filter(Boolean).join(' ')}>
+    <label className={['ui-select', outline && 'ui-select--outline', className].filter(Boolean).join(' ')}>
       <span className="sr-only">{label}</span>
       <select
         {...rest}
@@ -33,7 +33,7 @@ export function Select({ options, label, autoSubmit, outline, placeholder, class
           </option>
         ))}
       </select>
-      <Icon name="chevron-down" className="select__icon" />
+      <Icon name="chevron-down" className="ui-select__icon" />
     </label>
   )
 }

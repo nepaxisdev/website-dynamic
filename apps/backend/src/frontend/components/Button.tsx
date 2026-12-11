@@ -17,7 +17,7 @@ type AsLink = Common & { href: string; external?: boolean; download?: boolean } 
 type AsButton = Common & { href?: undefined } & Omit<ComponentProps<'button'>, 'className' | 'children'>
 
 export function buttonClass({ variant = 'primary', block, className }: Pick<Common, 'variant' | 'block' | 'className'>) {
-  return ['btn', `btn--${variant}`, block && 'btn--block', className].filter(Boolean).join(' ')
+  return ['ui-btn', `ui-btn--${variant}`, block && 'ui-btn--block', className].filter(Boolean).join(' ')
 }
 
 /** Pill button from the design system. Renders a Next link, an external anchor, or a button. */
@@ -25,7 +25,7 @@ export function Button(props: AsLink | AsButton) {
   const { variant, icon, iconPosition = 'end', block, className, children, ...rest } = props
   const cls = buttonClass({ variant, block, className })
   const moving = icon === 'circle-arrow-right' || icon === 'arrow-right-small'
-  const iconEl = icon ? <Icon name={icon} className={`btn__icon${moving ? ' btn__icon--move' : ''}`} /> : null
+  const iconEl = icon ? <Icon name={icon} className={`ui-btn__icon${moving ? ' ui-btn__icon--move' : ''}`} /> : null
   const content = (
     <>
       {iconPosition === 'start' && iconEl}

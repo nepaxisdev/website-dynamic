@@ -1,3 +1,4 @@
+import { draftMode } from 'next/headers'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import type { Category, Tag as TagDoc } from '@/payload-types'
@@ -38,7 +39,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ArticlePage({ params }: Props) {
   const { slug } = await params
-  const article = await getArticle(slug)
+  const { isEnabled: preview } = await draftMode()
+  const article = await getArticle(slug, preview)
   if (!article) notFound()
 
   const category = asDoc<Category>(article.category)

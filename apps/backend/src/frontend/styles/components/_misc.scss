@@ -96,8 +96,8 @@
     @include hover { background: var(--clr-primary-300); }
   }
   &__gap { display: grid; place-items: center; width: 32px; height: 32px; }
-  &__prev .btn__icon { transform: rotate(180deg); }
-  &--text .btn { --btn-bg: transparent; --btn-bg-hover: var(--clr-primary-200); }
+  &__prev .ui-btn__icon { transform: rotate(180deg); }
+  &--text .ui-btn { --btn-bg: transparent; --btn-bg-hover: var(--clr-primary-200); }
 }
 
 // Results toolbar: count + sort
@@ -140,4 +140,24 @@
   span { padding: 8px 10px; }
   &__time { background: var(--clr-accent); color: var(--clr-primary-700); font-variant-numeric: tabular-nums; }
   &__ampm { background: var(--clr-primary-1000); color: var(--clr-primary-100); text-transform: lowercase; }
+}
+
+// Draft preview indicator
+.preview-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 10000;
+  translate: -50% 0;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--clr-primary-700);
+  color: var(--clr-primary-100);
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
+  a { color: var(--clr-accent); text-decoration: underline; text-underline-offset: 3px; }
 }

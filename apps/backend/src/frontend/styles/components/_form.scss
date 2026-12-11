@@ -1,7 +1,7 @@
 @use '../abstracts' as *;
 
 // Native select dressed as the design's pill dropdown
-.select {
+.ui-select {
   position: relative;
   display: inline-flex;
   align-items: center;

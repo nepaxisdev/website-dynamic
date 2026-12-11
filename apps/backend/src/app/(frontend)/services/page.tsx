@@ -21,7 +21,7 @@ export default async function ServicesPage() {
           <h1 className="h-display" data-reveal="split">
             Our Services
           </h1>
-          <div className="btn-row">
+          <div className="ui-btn-row">
             {site.brochures.brief && (
               <Button href={site.brochures.brief} variant="black" icon="file-download" download>
                 Download brochure brief

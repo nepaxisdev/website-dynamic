@@ -65,7 +65,7 @@
   }
 }
 
-.nav {
+.site-nav {
   &__modal {
     position: fixed;
     inset: 0;
@@ -155,11 +155,11 @@
 }
 
 .site-header.is-open {
-  .nav__modal {
+  .site-nav__modal {
     pointer-events: auto;
     &::before { opacity: 1; transition: opacity 0.4s linear; }
   }
-  .nav__card { clip-path: inset(0 0 0 0 round var(--card-radius)); }
+  .site-nav__card { clip-path: inset(0 0 0 0 round var(--card-radius)); }
 }
 
 // Space for the fixed header

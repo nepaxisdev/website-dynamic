@@ -1,3 +1,4 @@
+import { previewUrl } from '../utilities/previewUrl'
 import { lexicalEditor, EXPERIMENTAL_TableFeature } from '@payloadcms/richtext-lexical'
 import type { CollectionConfig } from 'payload'
 import { slugField } from 'payload'
@@ -7,6 +8,7 @@ import { publishedAtField } from '../fields/publishedAt'
 export const CaseStudies: CollectionConfig = {
   slug: 'case-studies',
   admin: {
+    preview: (doc) => previewUrl('case-studies', doc?.slug),
     useAsTitle: 'title',
     group: 'Content',
     defaultColumns: ['title', 'caseNumber', '_status', 'publishedAt'],
