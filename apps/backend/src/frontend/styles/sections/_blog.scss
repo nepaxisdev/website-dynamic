@@ -88,6 +88,7 @@
 }
 
 .article-end {
+  background: var(--clr-primary-100);
   &__inner {
     display: grid;
     gap: 48px;
