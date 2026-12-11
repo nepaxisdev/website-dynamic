@@ -4,8 +4,17 @@
   padding-block: var(--section-py) 64px;
   &__inner { display: flex; flex-direction: column; gap: 36px; }
   &__title { max-width: 744px; }
-  &__filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  &__filters .ui-select { flex: 0 0 auto; }
+  &__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    // Phones: dropdown, search and button each take the full row
+    @include down($bp-md) {
+      > .ui-select, > .search-input, > .ui-btn { flex: 1 1 100%; width: 100%; }
+    }
+  }
+  &__filters .ui-select { @include up($bp-md) { flex: 0 0 auto; } }
   &__tags { display: flex; flex-direction: column; gap: 16px; }
 }
 

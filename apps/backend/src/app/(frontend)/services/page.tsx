@@ -16,7 +16,7 @@ export default async function ServicesPage() {
   const [site, services] = await Promise.all([getSite(), getServices()])
   return (
     <>
-      <section className="section section--grey" data-theme="light">
+      <section className="section section--grey page-hero" data-theme="light">
         <div className="container page-hero__inner">
           <h1 className="h-display" data-reveal="split">
             Our Services

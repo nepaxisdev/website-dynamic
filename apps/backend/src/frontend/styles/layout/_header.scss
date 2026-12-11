@@ -164,3 +164,16 @@
 
 // Space for the fixed header
 .page-offset { padding-top: var(--header-h); }
+
+// Below sm the header WhatsApp button is just the icon, centred in a circle
+.ui-btn.site-header__wa {
+  @include down($bp-sm) {
+    width: 42px;
+    height: 42px;
+    min-height: 0;
+    padding: 0;
+    gap: 0;
+    border-radius: 50%;
+    > span { display: none; }
+  }
+}

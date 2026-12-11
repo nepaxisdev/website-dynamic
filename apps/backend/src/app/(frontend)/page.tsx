@@ -70,14 +70,19 @@ export default async function HomePage() {
 
       {/* Trusted by */}
       <section className="trusted" data-theme="dark" aria-label="Trusted by">
-        <p className="trusted__label t-label">Trusted by businesses across the UAE</p>
-        <div className="container trusted__row">
-          {LOGOS.map((l) => (
-            <div key={l.src} className="trusted__cell">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/images/v2/logos/${l.src}.svg`} width={l.w} height={l.h} alt="Client logo" loading="lazy" />
+        <div className="container trusted__frame">
+          <p className="trusted__label t-label">Trusted by businesses across the UAE</p>
+          <div className="trusted__viewport">
+            {/* Logos twice so the strip loops seamlessly; the copy is hidden from screen readers */}
+            <div className="trusted__track">
+              {[...LOGOS, ...LOGOS].map((l, i) => (
+                <div key={`${l.src}-${i}`} className="trusted__cell" aria-hidden={i >= LOGOS.length || undefined}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/images/v2/logos/${l.src}.svg`} width={l.w} height={l.h} alt={i >= LOGOS.length ? '' : 'Client logo'} loading="lazy" />
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
       </section>
 

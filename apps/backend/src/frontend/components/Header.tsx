@@ -79,7 +79,7 @@ export function Header({ links, whatsappUrl, socials, generalEmail, careerEmail,
           <Icon name="logo-icon" />
         </Link>
         <div className="site-header__actions">
-          <Button href={whatsappUrl} variant="primary" icon="whatsapp" aria-label="Chat on WhatsApp">
+          <Button href={whatsappUrl} variant="primary" icon="whatsapp" aria-label="Chat on WhatsApp" className="site-header__wa">
             <span className="site-header__wa-label">Chat on WhatsApp</span>
           </Button>
           <button

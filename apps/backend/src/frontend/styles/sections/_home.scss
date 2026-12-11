@@ -4,7 +4,7 @@
 .hero {
   &__intro { display: flex; flex-direction: column; gap: 32px; max-width: 634px; margin-bottom: var(--stack-gap); }
   &__sub { color: var(--clr-primary-300); margin-top: 16px; }
-  &__cards { display: grid; gap: 20px; @include up($bp-lg) { grid-template-columns: 1fr 1fr; } }
+  &__cards { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); @include up($bp-lg) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 }
 
 .loc-card {
@@ -19,7 +19,7 @@
     justify-content: space-between;
     align-items: flex-start;
     gap: 16px;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 4 / 3;
     padding: clamp(24px, 3.3vw, 48px) clamp(20px, 2.5vw, 36px);
     overflow: hidden;
     isolation: isolate;
@@ -37,7 +37,8 @@
     list-style: none;
     @include up($bp-sm) { grid-template-columns: repeat(4, 1fr); }
     li {
-      aspect-ratio: 1;
+      aspect-ratio: 16 / 9;
+      @include up($bp-md) { aspect-ratio: 1; }
       padding: 12px;
       border: 1px solid var(--clr-primary-500);
       margin: 0 -1px -1px 0;
@@ -48,21 +49,35 @@
   }
 }
 
-// Trusted strip
+// Trusted strip: label + an endless logo carousel, both framed by the container's side borders
 .trusted {
   background: var(--clr-primary-700);
   color: var(--clr-primary-200);
-  &__label { display: grid; place-items: center; height: 36px; border-top: 1px solid var(--clr-primary-600); }
-  &__row { display: grid; grid-template-columns: repeat(2, 1fr); @include up($bp-md) { grid-template-columns: repeat(5, 1fr); } }
+  border-top: 1px solid var(--clr-primary-600);
+  &__frame { border-inline: 1px solid var(--clr-primary-600); }
+  &__label { display: grid; place-items: center; height: 36px; margin: 0; border-bottom: 1px solid var(--clr-primary-600); }
+  &__viewport {
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+  &__track {
+    display: flex;
+    width: max-content;
+    animation: trusted-marquee 30s linear infinite;
+    @include hover { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) { animation: none; }
+  }
   &__cell {
+    flex: 0 0 auto;
     display: grid;
     place-items: center;
+    width: clamp(160px, 22vw, 256px);
     height: clamp(100px, 11vw, 160px);
-    border: 1px solid var(--clr-primary-600);
-    margin: 0 -1px -1px 0;
+    border-right: 1px solid var(--clr-primary-600);
     img { max-width: 60%; height: auto; opacity: 0.9; }
   }
 }
+@keyframes trusted-marquee { to { transform: translateX(-50%); } }
 
 // Pain points
 .pain {
@@ -103,9 +118,20 @@
   &__grid {
     display: grid;
     @include up($bp-md) { grid-template-columns: repeat(3, 1fr); }
-    border-inline: 1px solid var(--clr-primary-300);
+    border-inline: 1px solid var(--clr-primary-200);
   }
-  &__item { display: flex; flex-direction: column; background: var(--clr-primary-100); border-inline: 1px solid var(--clr-primary-300); margin-inline: -1px 0; }
+  &__item {
+    display: flex;
+    flex-direction: column;
+    background: var(--clr-primary-100);
+    // Stacked (mobile): a light rule between items. Side by side: inner dividers only, outer edge comes from the grid.
+    border-bottom: 1px solid var(--clr-primary-200);
+    &:last-child { border-bottom: 0; }
+    @include up($bp-md) {
+      border-bottom: 0;
+      & + & { border-left: 1px solid var(--clr-primary-300); }
+    }
+  }
   &__text { display: flex; flex-direction: column; gap: 8px; padding: 36px; }
   &__img { aspect-ratio: 427 / 321; overflow: hidden; margin-top: auto; }
 }
