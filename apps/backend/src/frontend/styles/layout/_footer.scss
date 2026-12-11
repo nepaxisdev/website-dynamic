@@ -20,7 +20,12 @@
     pointer-events: none;
   }
 
-  &__inner { display: flex; flex-direction: column; gap: 64px; }
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+    @include up($bp-xl) { gap: 128px; padding-block-end: 64px; }
+  }
 
   &__top, &__bottom {
     display: grid;
