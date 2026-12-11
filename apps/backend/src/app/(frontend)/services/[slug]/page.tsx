@@ -10,6 +10,8 @@ import { PackageCard } from '@/frontend/components/cards/PackageCard'
 import { FaqSection } from '@/frontend/components/sections/FaqSection'
 import { SERVICE_FALLBACKS, toDetail } from '@/frontend/content/services'
 import { siteUrl } from '@/frontend/lib/format'
+import { mediaSources } from '@/frontend/lib/media'
+import { socialMeta } from '@/frontend/lib/seo'
 import { getCaseStudies, getService, getServices } from '@/frontend/lib/payload'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -29,12 +31,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = await load(slug)
   if (!s) return {}
   const doc = await getService(slug)
+  const title = doc?.meta?.title || s.title
+  const description = doc?.meta?.description || s.heroDescription
+  const img = mediaSources(doc?.meta?.image)
   return {
-    title: doc?.meta?.title || s.title,
-    description: doc?.meta?.description || s.heroDescription,
+    title,
+    description,
     keywords: doc?.meta?.keywords || undefined,
     robots: doc?.meta?.prevent_indexing ? { index: false } : undefined,
     alternates: { canonical: `/services/${slug}` },
+    ...socialMeta({ title, description, path: `/services/${slug}`, image: img?.src }),
   }
 }
 
@@ -59,7 +65,7 @@ export default async function ServicePage({ params }: Props) {
             </Button>
           </div>
           <div className="service-hero__media">
-            <ShareBox url={url} title={s.title} heading="Share This Page" className="service-hero__share" />
+            <ShareBox url={url} title={s.title} text={s.heroDescription} heading="Share This Page" className="service-hero__share" />
             {s.image ? (
               <MediaImg media={s.image} priority sizes="(min-width: 1024px) 50vw, 100vw" />
             ) : (

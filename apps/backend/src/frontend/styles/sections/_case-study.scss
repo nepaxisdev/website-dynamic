@@ -43,7 +43,7 @@
       > :last-child { border-inline: 1px solid var(--clr-primary-200); }
     }
   }
-  &__rail { display: none; @include up($bp-xl) { display: flex; justify-content: flex-end; padding-top: 300px; } .share { position: sticky; top: calc(var(--header-h) + 200px); align-self: flex-start; border-right: 0; } }
+  &__rail { display: none; @include up($bp-xl) { display: flex; justify-content: flex-end; padding-top: 300px; } .sticky-rail { position: sticky; top: calc(var(--header-h) + 200px); align-self: flex-start; } .share { border-right: 0; } }
   .richtext {
     padding-top: clamp(32px, 6vw, 128px);
     > :not(figure):not(.richtext__figure) { max-width: 642px; margin-inline: auto; }

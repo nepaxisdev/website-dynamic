@@ -8,10 +8,12 @@ import { Icon } from '@/frontend/components/Icon'
 import { MediaImg } from '@/frontend/components/Img'
 import { RichText } from '@/frontend/components/RichText'
 import { ShareBox } from '@/frontend/components/ShareBox'
+import { StickyRail } from '@/frontend/components/StickyRail'
 import { Tag } from '@/frontend/components/Tag'
 import { CaseCard } from '@/frontend/components/cards/CaseCard'
 import { asDoc, mediaSources } from '@/frontend/lib/media'
 import { siteUrl } from '@/frontend/lib/format'
+import { socialMeta } from '@/frontend/lib/seo'
 import { getCaseStudies, getCaseStudy, getNextCaseStudy } from '@/frontend/lib/payload'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -26,13 +28,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = await getCaseStudy(slug)
   if (!c) return {}
   const img = mediaSources(c.meta?.image ?? c.cover_image)
+  const title = c.meta?.title || c.title
+  const description = c.meta?.description || c.subtitle
   return {
-    title: c.meta?.title || c.title,
-    description: c.meta?.description || c.subtitle,
+    title,
+    description,
     keywords: c.meta?.keywords || undefined,
     robots: c.meta?.prevent_indexing ? { index: false } : undefined,
     alternates: { canonical: `/case-studies/${slug}` },
-    openGraph: { images: img?.src ? [img.src] : undefined },
+    ...socialMeta({ title, description, path: `/case-studies/${slug}`, image: img?.src, type: 'article' }),
   }
 }
 
@@ -45,6 +49,7 @@ export default async function CaseStudyPage({ params }: Props) {
   const service = asDoc<Service>(study.service)
   const o = study.overview
   const url = `${siteUrl()}/case-studies/${study.slug}`
+  const share = { url, title: study.title, text: study.subtitle, image: mediaSources(study.cover_image)?.src }
   const next = await getNextCaseStudy(study)
 
   return (
@@ -67,7 +72,7 @@ export default async function CaseStudyPage({ params }: Props) {
                 {study.title}
               </h1>
               <p className="article-hero__sub">{study.subtitle}</p>
-              <ShareBox url={url} title={study.title} heading="Share this Case Study" />
+              <ShareBox {...share} heading="Share this Case Study" />
             </div>
             <div className="article-hero__media">
               <MediaImg media={study.cover_image} priority sizes="(min-width: 1024px) 654px, 100vw" />
@@ -137,7 +142,9 @@ export default async function CaseStudyPage({ params }: Props) {
       <section className="section case-body" data-theme="light">
         <div className="container case-body__grid">
           <div className="case-body__rail">
-            <ShareBox url={url} title={study.title} vertical />
+            <StickyRail>
+              <ShareBox {...share} vertical />
+            </StickyRail>
           </div>
           <RichText data={study.text} />
           <div />
