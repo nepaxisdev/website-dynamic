@@ -2,6 +2,7 @@
 
 import { headers } from 'next/headers'
 import { getClient } from '../lib/payload'
+import { verifyTurnstile } from '../lib/turnstile'
 
 export type FormState = {
   status: 'idle' | 'success' | 'error'
@@ -52,6 +53,8 @@ export async function submitContact(_prev: FormState, fd: FormData): Promise<For
   const h = await headers()
   const ip = h.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local'
   if (throttled(ip)) return { status: 'error', message: 'Too many requests. Please try again in a few minutes.', values, ts: Date.now() }
+  if (!(await verifyTurnstile(fd, ip)))
+    return { status: 'error', message: 'We could not confirm you are human. Please try again.', values, ts: Date.now() }
 
   try {
     const payload = await getClient()

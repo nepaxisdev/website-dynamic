@@ -176,3 +176,6 @@
     padding-inline: 16px;
   }
 }
+
+// Cloudflare Turnstile: invisible unless a visitor needs a challenge
+.turnstile:empty { display: none; }

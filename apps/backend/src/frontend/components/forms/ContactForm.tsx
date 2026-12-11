@@ -6,6 +6,7 @@ import { submitContact, type FormState } from '../../actions/contact'
 import { Button } from '../Button'
 import { SelectField, TextAreaField, TextField } from './Field'
 import type { Option } from './Select'
+import { Turnstile } from './Turnstile'
 
 export type ContactFormVariant = 'consultation' | 'technical' | 'full'
 
@@ -52,6 +53,7 @@ export function ContactForm({ variant = 'consultation', services, submitLabel = 
           </label>
         </div>
       </div>
+      <Turnstile />
       {state.status === 'error' && state.message && (
         <p className="form-card__status" data-state="error" role="alert">
           {state.message}

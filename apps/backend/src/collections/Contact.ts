@@ -34,7 +34,9 @@ export const Contacts: CollectionConfig = {
     defaultColumns: ['fullName', 'company', 'email', 'phone', 'status', 'createdAt'],
   },
   access: {
-    create: () => true,
+    // Only the site's forms create enquiries (server action via the Local API, which skips access
+    // checks after its own validation, spam trap, rate limit and Turnstile). Blocks direct posts to /api/contacts.
+    create: authenticated,
     read: authenticated,
     update: authenticated,
     delete: authenticated,
