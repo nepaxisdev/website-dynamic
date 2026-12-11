@@ -1,9 +1,10 @@
 @use '../abstracts' as *;
 
-// About page: v1 layout and type (Space Mono titles), on V2 colour tokens.
+// About page: v1 layout on V2 tokens. v1's mono type now uses Epilogue; body copy stays General Sans.
 
 .about {
-  --ff-mono: var(--font-space-mono), 'Space Mono', ui-monospace, monospace;
+  --ff-mono: var(--ff-heading);
+  font-family: var(--ff-body);
   background: var(--clr-primary-700);
   color: var(--clr-primary-300);
 
@@ -41,7 +42,7 @@
 
 .about-title {
   font-family: var(--ff-mono);
-  font-weight: 400;
+  font-weight: 500;
   font-size: 1.5rem;
   line-height: 1.22;
   text-transform: uppercase;
@@ -56,7 +57,7 @@
 }
 
 .about-text {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.6;
   color: var(--clr-primary-300);
 }
@@ -241,7 +242,7 @@
     text-transform: uppercase;
     color: var(--clr-primary-600);
   }
-  &__text { color: var(--clr-primary-500); line-height: 1.5; }
+  &__text { font-size: 1rem; color: var(--clr-primary-500); line-height: 1.5; }
   &__item {
     position: relative;
     font-family: var(--ff-mono);
@@ -350,4 +351,57 @@
     .about__drive-paragraph { grid-column: 5 / 10; }
     .about__drive-quote { grid-column: 3 / 8; }
   }
+}
+
+// Capabilities cube (ported from v1's homepage; motion in AboutCube.tsx)
+.cube-container {
+  --width: 10rem;
+  --z: calc(var(--width) / 2);
+  @include up($bp-md) { --width: 15rem; }
+  perspective: calc(var(--width) * 3.33);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 2rem;
+  margin-top: 1rem;
+  @include up($bp-xl) { padding: 3rem; }
+
+  &:hover .cube-face {
+    background: color-mix(in srgb, var(--clr-accent) 92%, transparent);
+    box-shadow: 0 0 5em -1em color-mix(in srgb, var(--clr-accent-dark) 90%, transparent);
+  }
+}
+.cube {
+  position: relative;
+  width: var(--width);
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+}
+.cube-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+  font-family: var(--ff-heading);
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  color: var(--clr-primary-700);
+  background: color-mix(in srgb, var(--clr-primary-100) 90%, transparent);
+  border: 1px solid var(--clr-primary-400);
+  border-radius: 1rem;
+  box-shadow: 0 0 5em -1em var(--clr-primary-300);
+  transition: background 0.4s cubic-bezier(0.215, 0.61, 0.355, 1), box-shadow 0.4s cubic-bezier(0.215, 0.61, 0.355, 1);
+
+  &.front { transform: translateZ(var(--z)); }
+  &.back { transform: rotateY(180deg) translateZ(var(--z)); }
+  &.top { transform: rotateX(90deg) translateZ(var(--z)); }
+  &.bottom { transform: rotateX(-90deg) translateZ(var(--z)); }
+  &.left { transform: rotateY(-90deg) translateZ(var(--z)); }
+  &.right { transform: rotateY(90deg) translateZ(var(--z)); }
 }

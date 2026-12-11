@@ -1,20 +1,10 @@
 import type { Metadata } from 'next'
-import localFont from 'next/font/local'
 import { Button } from '@/frontend/components/Button'
+import { AboutCube } from '@/frontend/components/about/AboutCube'
 import { AboutMotion } from '@/frontend/components/about/AboutMotion'
 import { CUBES_SVG, DIAMONDS_SVG, NEPAL_SVG, WORDMARK_SVG } from '@/frontend/components/about/svgs'
 import { ABOUT, CAPABILITIES } from '@/frontend/content/about'
 import { getSite } from '@/frontend/lib/site'
-
-// v1 about page typeface, scoped to this page only
-const spaceMono = localFont({
-  src: [
-    { path: '../fonts/space-mono-regular.woff2', weight: '400' },
-    { path: '../fonts/space-mono-bold.woff2', weight: '700' },
-  ],
-  variable: '--font-space-mono',
-  display: 'swap',
-})
 
 export const metadata: Metadata = {
   title: 'About Us',
@@ -33,7 +23,7 @@ export default async function AboutPage() {
   const brochure = site.brochures.extensive || site.brochures.brief || ABOUT.brochureFallback
 
   return (
-    <AboutMotion className={`about ${spaceMono.variable}`}>
+    <AboutMotion className="about">
       <section className="about__dark about__header" data-theme="dark">
         <div className="container about__grid">
           <h2 className="about-label about__header-label" data-scramble>
@@ -159,6 +149,7 @@ export default async function AboutPage() {
               <Button href={brochure} variant="black" icon="file-download" external download>
                 Download Brochure
               </Button>
+              <AboutCube />
             </aside>
           </div>
         </div>
