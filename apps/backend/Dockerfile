@@ -14,6 +14,12 @@ COPY . .
 WORKDIR /app/apps/backend
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production
+# Pages are pre-rendered at build time without a database (they fall back to built-in content
+# and refresh from the CMS within 5 minutes). These make the baked canonical/OG URLs correct.
+ARG PUBLIC_SITE_URL=https://nepaxis.com
+ARG PUBLIC_ADMIN_URL=https://admin.nepaxis.com
+ENV PUBLIC_SITE_URL=$PUBLIC_SITE_URL
+ENV PUBLIC_ADMIN_URL=$PUBLIC_ADMIN_URL
 
 RUN npm run build
 
@@ -23,6 +29,7 @@ WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3010
+ENV HOSTNAME=0.0.0.0
 
 RUN addgroup --system --gid 1001 nodejs && \
     adduser --system --uid 1001 payload

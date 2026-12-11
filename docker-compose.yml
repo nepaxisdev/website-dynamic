@@ -24,6 +24,10 @@ services:
       - PRIVATE_MAILCHIMP_API_KEY=${PRIVATE_MAILCHIMP_API_KEY}
       - PRIVATE_AUDIENCE_KEY=${PRIVATE_AUDIENCE_KEY}
 
+      # Cloudflare Turnstile (forms; both must be set to switch it on)
+      - PUBLIC_TURNSTILE_SITE_KEY=${PUBLIC_TURNSTILE_SITE_KEY}
+      - PRIVATE_TURNSTILE_SECRET_KEY=${PRIVATE_TURNSTILE_SECRET_KEY}
+
       # Migration
       - PRIVATE_MIGRATION_TOKEN=${PRIVATE_MIGRATION_TOKEN}
 
@@ -50,7 +54,7 @@ services:
           "CMD",
           "node",
           "-e",
-          "require('http').get('http://localhost:3000/api', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})",
+          "require('http').get('http://localhost:3010/robots.txt', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)}).on('error', () => process.exit(1))",
         ]
       interval: 30s
       timeout: 10s
