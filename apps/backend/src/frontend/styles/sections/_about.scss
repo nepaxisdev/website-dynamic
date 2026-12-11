@@ -207,7 +207,7 @@
 
 // Capabilities (light)
 .about__capabilities {
-  background: var(--clr-primary-200);
+  background: var(--clr-primary-100);
   color: var(--clr-primary-600);
   padding-block: clamp(3.5rem, 7vw, 6rem);
   overflow: clip;
@@ -365,7 +365,6 @@
   width: 100%;
   aspect-ratio: 1;
   padding: 2rem;
-  margin-top: 1rem;
   @include up($bp-xl) { padding: 3rem; }
 
   &:hover .cube-face {
@@ -392,7 +391,7 @@
   font-size: 0.875rem;
   text-transform: uppercase;
   color: var(--clr-primary-700);
-  background: color-mix(in srgb, var(--clr-primary-100) 90%, transparent);
+  background: color-mix(in srgb, var(--clr-primary-200) 90%, transparent);
   border: 1px solid var(--clr-primary-400);
   border-radius: 1rem;
   box-shadow: 0 0 5em -1em var(--clr-primary-300);

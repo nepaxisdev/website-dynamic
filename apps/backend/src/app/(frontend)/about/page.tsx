@@ -145,11 +145,11 @@ export default async function AboutPage() {
               </tbody>
             </table>
             <aside className="about__brochure">
+              <AboutCube />
               <p className="t-body-lg c-grey">{ABOUT.brochureText}</p>
               <Button href={brochure} variant="black" icon="file-download" external download>
                 Download Brochure
               </Button>
-              <AboutCube />
             </aside>
           </div>
         </div>
