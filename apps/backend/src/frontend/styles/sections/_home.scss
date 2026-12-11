@@ -121,7 +121,7 @@
   &__grid {
     display: grid;
     @include up($bp-md) { grid-template-columns: repeat(3, 1fr); }
-    border-inline: 1px solid var(--clr-primary-200);
+    border-inline: 1px solid var(--clr-primary-300);
   }
   &__item {
     display: flex;
