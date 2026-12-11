@@ -2,11 +2,11 @@
   "name": "nepaxis-monorepo",
   "private": true,
   "workspaces": [
-    "apps/frontend",
     "apps/backend"
   ],
   "scripts": {
-    "dev:backend": "npm run dev -w apps/backend",
-    "dev:frontend": "npm run dev -w apps/frontend"
+    "dev": "npm run dev -w apps/backend",
+    "build": "npm run build -w apps/backend",
+    "generate:types": "npm run generate:types -w apps/backend"
   }
 }

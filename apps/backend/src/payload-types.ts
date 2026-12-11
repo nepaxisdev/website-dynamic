@@ -70,8 +70,13 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    documents: Document;
     categories: Category;
+    tags: Tag;
     articles: Article;
+    'case-studies': CaseStudy;
+    services: Service;
+    contacts: Contact;
     'seo-pages': SeoPage;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -82,8 +87,13 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    documents: DocumentsSelect<false> | DocumentsSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
+    tags: TagsSelect<false> | TagsSelect<true>;
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
+    'case-studies': CaseStudiesSelect<false> | CaseStudiesSelect<true>;
+    services: ServicesSelect<false> | ServicesSelect<true>;
+    contacts: ContactsSelect<false> | ContactsSelect<true>;
     'seo-pages': SeoPagesSelect<false> | SeoPagesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -105,9 +115,10 @@ export interface Config {
     'terms-of-service': TermsOfServiceSelect<false> | TermsOfServiceSelect<true>;
   };
   locale: null;
-  user: User & {
-    collection: 'users';
+  widgets: {
+    collections: CollectionsWidget;
   };
+  user: User;
   jobs: {
     tasks: unknown;
     workflows: unknown;
@@ -142,11 +153,13 @@ export interface User {
   enableAPIKey?: boolean | null;
   apiKey?: string | null;
   apiKeyIndex?: string | null;
+  hasAPIKey?: boolean | null;
   email: string;
   resetPasswordToken?: string | null;
   resetPasswordExpiration?: string | null;
   salt?: string | null;
   hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
   loginAttempts?: number | null;
   lockUntil?: string | null;
   sessions?:
@@ -157,6 +170,7 @@ export interface User {
       }[]
     | null;
   password?: string | null;
+  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -221,9 +235,43 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents".
+ */
+export interface Document {
+  id: number;
+  title: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "categories".
  */
 export interface Category {
+  id: number;
+  name: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tags".
+ */
+export interface Tag {
   id: number;
   name: string;
   /**
@@ -242,12 +290,7 @@ export interface Article {
   id: number;
   title: string;
   short_quote: string;
-  tags?:
-    | {
-        tag?: string | null;
-        id?: string | null;
-      }[]
-    | null;
+  tags?: (number | Tag)[] | null;
   category: number | Category;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
@@ -288,6 +331,186 @@ export interface Article {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "case-studies".
+ */
+export interface CaseStudy {
+  id: number;
+  title: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  caseNumber: number;
+  service?: (number | null) | Service;
+  engagement?: string | null;
+  subtitle: string;
+  cover_image: number | Media;
+  overview?: {
+    heading?: string | null;
+    industry?: string | null;
+    companySize?: string | null;
+    challenge?: string | null;
+    solution?: string | null;
+    metrics?:
+      | {
+          value: string;
+          note?: string | null;
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+    coreSystems?: string | null;
+  };
+  text: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  /**
+   * Leave as-is to publish immediately, or set a future date to schedule.
+   */
+  publishedAt?: string | null;
+  publishedAt_tz?: ('Asia/Kathmandu' | 'Asia/Dubai') | null;
+  meta: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+    keywords?: string | null;
+    prevent_indexing: boolean;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services".
+ */
+export interface Service {
+  id: number;
+  title: string;
+  order?: number | null;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  /**
+   * Shown on service cards.
+   */
+  shortDescription: string;
+  /**
+   * Built-in artwork used on cards and the page hero.
+   */
+  illustration: 'ai' | 'web' | 'mobile' | 'software' | 'cloud' | 'marketing';
+  /**
+   * Overrides the built-in artwork.
+   */
+  image?: (number | null) | Media;
+  /**
+   * Defaults to the title.
+   */
+  heroTitle?: string | null;
+  heroDescription: string;
+  deliverables?:
+    | {
+        title: string;
+        description: string;
+        keyDeliverable?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  stepsHeading?: string | null;
+  steps?:
+    | {
+        unit: string;
+        value: string;
+        title: string;
+        description: string;
+        id?: string | null;
+      }[]
+    | null;
+  packagesHeading?: string | null;
+  packages?:
+    | {
+        badge: string;
+        highlighted?: boolean | null;
+        title: string;
+        description: string;
+        includes?:
+          | {
+              item: string;
+              id?: string | null;
+            }[]
+          | null;
+        billingNote?: string | null;
+        buttonLabel?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  faqs?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  cta?: {
+    heading?: string | null;
+    text?: string | null;
+    bullets?:
+      | {
+          item: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  meta: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+    keywords?: string | null;
+    prevent_indexing: boolean;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contacts".
+ */
+export interface Contact {
+  id: number;
+  fullName: string;
+  company?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  service?: string | null;
+  message?: string | null;
+  status?: ('new' | 'contacted' | 'closed') | null;
+  sourcePage?: string | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -349,12 +572,32 @@ export interface PayloadLockedDocument {
         value: number | Media;
       } | null)
     | ({
+        relationTo: 'documents';
+        value: number | Document;
+      } | null)
+    | ({
         relationTo: 'categories';
         value: number | Category;
       } | null)
     | ({
+        relationTo: 'tags';
+        value: number | Tag;
+      } | null)
+    | ({
         relationTo: 'articles';
         value: number | Article;
+      } | null)
+    | ({
+        relationTo: 'case-studies';
+        value: number | CaseStudy;
+      } | null)
+    | ({
+        relationTo: 'services';
+        value: number | Service;
+      } | null)
+    | ({
+        relationTo: 'contacts';
+        value: number | Contact;
       } | null)
     | ({
         relationTo: 'seo-pages';
@@ -412,11 +655,13 @@ export interface UsersSelect<T extends boolean = true> {
   enableAPIKey?: T;
   apiKey?: T;
   apiKeyIndex?: T;
+  hasAPIKey?: T;
   email?: T;
   resetPasswordToken?: T;
   resetPasswordExpiration?: T;
   salt?: T;
   hash?: T;
+  resetPasswordRequestedAt?: T;
   loginAttempts?: T;
   lockUntil?: T;
   sessions?:
@@ -501,9 +746,38 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents_select".
+ */
+export interface DocumentsSelect<T extends boolean = true> {
+  title?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "categories_select".
  */
 export interface CategoriesSelect<T extends boolean = true> {
+  name?: T;
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tags_select".
+ */
+export interface TagsSelect<T extends boolean = true> {
   name?: T;
   generateSlug?: T;
   slug?: T;
@@ -517,12 +791,7 @@ export interface CategoriesSelect<T extends boolean = true> {
 export interface ArticlesSelect<T extends boolean = true> {
   title?: T;
   short_quote?: T;
-  tags?:
-    | T
-    | {
-        tag?: T;
-        id?: T;
-      };
+  tags?: T;
   category?: T;
   generateSlug?: T;
   slug?: T;
@@ -542,6 +811,150 @@ export interface ArticlesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "case-studies_select".
+ */
+export interface CaseStudiesSelect<T extends boolean = true> {
+  title?: T;
+  generateSlug?: T;
+  slug?: T;
+  caseNumber?: T;
+  service?: T;
+  engagement?: T;
+  subtitle?: T;
+  cover_image?: T;
+  overview?:
+    | T
+    | {
+        heading?: T;
+        industry?: T;
+        companySize?: T;
+        challenge?: T;
+        solution?: T;
+        metrics?:
+          | T
+          | {
+              value?: T;
+              note?: T;
+              label?: T;
+              id?: T;
+            };
+        coreSystems?: T;
+      };
+  text?: T;
+  publishedAt?: T;
+  publishedAt_tz?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        keywords?: T;
+        prevent_indexing?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services_select".
+ */
+export interface ServicesSelect<T extends boolean = true> {
+  title?: T;
+  order?: T;
+  generateSlug?: T;
+  slug?: T;
+  shortDescription?: T;
+  illustration?: T;
+  image?: T;
+  heroTitle?: T;
+  heroDescription?: T;
+  deliverables?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        keyDeliverable?: T;
+        id?: T;
+      };
+  stepsHeading?: T;
+  steps?:
+    | T
+    | {
+        unit?: T;
+        value?: T;
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  packagesHeading?: T;
+  packages?:
+    | T
+    | {
+        badge?: T;
+        highlighted?: T;
+        title?: T;
+        description?: T;
+        includes?:
+          | T
+          | {
+              item?: T;
+              id?: T;
+            };
+        billingNote?: T;
+        buttonLabel?: T;
+        id?: T;
+      };
+  faqs?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  cta?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+        bullets?:
+          | T
+          | {
+              item?: T;
+              id?: T;
+            };
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        keywords?: T;
+        prevent_indexing?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contacts_select".
+ */
+export interface ContactsSelect<T extends boolean = true> {
+  fullName?: T;
+  company?: T;
+  email?: T;
+  phone?: T;
+  service?: T;
+  message?: T;
+  status?: T;
+  sourcePage?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -628,6 +1041,33 @@ export interface SiteSetting {
       phone_number_2?: string | null;
       career_email?: string | null;
       support_email?: string | null;
+    };
+  };
+  offices?: {
+    /**
+     * Footer "Business" email.
+     */
+    general_email?: string | null;
+    /**
+     * International format, digits only, e.g. 971561448979.
+     */
+    whatsapp_number?: string | null;
+    /**
+     * Link for "Book a free 15-min call". Falls back to the contact page.
+     */
+    booking_url?: string | null;
+    locations?:
+      | {
+          name: string;
+          email?: string | null;
+          phone?: string | null;
+          address?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    brochures?: {
+      brief?: (number | null) | Document;
+      extensive?: (number | null) | Document;
     };
   };
   page_seo: {
@@ -736,6 +1176,28 @@ export interface SiteSettingsSelect<T extends boolean = true> {
               support_email?: T;
             };
       };
+  offices?:
+    | T
+    | {
+        general_email?: T;
+        whatsapp_number?: T;
+        booking_url?: T;
+        locations?:
+          | T
+          | {
+              name?: T;
+              email?: T;
+              phone?: T;
+              address?: T;
+              id?: T;
+            };
+        brochures?:
+          | T
+          | {
+              brief?: T;
+              extensive?: T;
+            };
+      };
   page_seo?:
     | T
     | {
@@ -790,6 +1252,16 @@ export interface TermsOfServiceSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "collections_widget".
+ */
+export interface CollectionsWidget {
+  data?: {
+    [k: string]: unknown;
+  };
+  width: 'full';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

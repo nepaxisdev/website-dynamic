@@ -1,0 +1,168 @@
+@use '../abstracts' as *;
+
+// FAQ accordion (native <details>)
+.faq {
+  width: 100%;
+  max-width: 854px;
+  margin-inline: auto;
+
+  &--wide { max-width: none; }
+
+  &__item {
+    border-bottom: 1px solid var(--clr-primary-200);
+    &[open] .faq__chevron { transform: rotate(180deg); }
+  }
+  // The whole row is the click target
+  &__q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 16px;
+    margin-inline: -16px;
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.2;
+    cursor: pointer;
+    list-style: none;
+    transition: background-color 0.2s ease;
+    &::-webkit-details-marker { display: none; }
+    @include hover { background: var(--clr-bg-hover); }
+    @include focus-ring;
+  }
+  &__chevron { flex: none; width: 20px; height: 20px; transition: transform 0.3s ease; }
+  &__a {
+    padding-bottom: 20px;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--clr-primary-600);
+  }
+}
+
+// Share box
+.share {
+  border: 1px solid var(--clr-primary-200);
+  align-self: flex-start;
+
+  &__head {
+    @include label-font;
+    padding: 12px;
+    border-bottom: 1px solid var(--clr-primary-200);
+  }
+  &__row { display: flex; }
+  &__btn {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    background: var(--clr-primary-100);
+    transition: background-color 0.2s ease;
+    svg { width: 20px; height: 20px; }
+    & + & { border-left: 1px solid var(--clr-primary-200); }
+    @include hover { background: var(--clr-primary-200); }
+    &[data-copied='true'] { background: var(--clr-accent); }
+  }
+
+  &--vertical {
+    .share__row { flex-direction: column; }
+    .share__btn + .share__btn { border-left: 0; border-top: 1px solid var(--clr-primary-200); }
+  }
+}
+
+// Pagination
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: var(--stack-gap);
+
+  &__pages {
+    display: flex;
+    gap: 4px;
+    list-style: none;
+    padding: 0;
+    @include down($bp-md) { display: none; }
+  }
+  &__page {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    &[aria-current='page'] { background: var(--clr-accent); }
+    @include hover { background: var(--clr-primary-300); }
+  }
+  &__gap { display: grid; place-items: center; width: 32px; height: 32px; }
+  &__prev .ui-btn__icon { transform: rotate(180deg); }
+  &--text .ui-btn { --btn-bg: transparent; --btn-bg-hover: var(--clr-primary-200); }
+}
+
+// Results toolbar: count + sort
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+// Bullets with green caret box
+.check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+
+  li { display: flex; align-items: center; gap: 12px; font-weight: 500; }
+  &__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 27px;
+    height: 27px;
+    color: var(--clr-primary-100);
+    svg { width: 12px; height: 12px; }
+  }
+}
+
+// Live clock badge
+.clock {
+  display: inline-flex;
+  font-family: var(--ff-heading);
+  font-weight: 700;
+  font-size: 1.1875rem;
+  line-height: 1;
+  > span { padding: 8px 6px; }
+  // Hours / minutes / seconds each animate on their own (GSAP in LiveClock); clip so digits slide in and out of the box
+  &__unit { display: inline-block; overflow: hidden; color: var(--clr-primary-700); font-variant-numeric: tabular-nums; }
+  &__face { display: inline-block; min-width: 2ch; text-align: center; }
+  // Hours and minutes share one accent box, each digit pair animating on its own
+  &__time { display: inline-flex; background: var(--clr-accent); color: var(--clr-primary-700); font-variant-numeric: tabular-nums; }
+  &__secs { background: var(--clr-primary-100); }
+  &__ampm { background: var(--clr-primary-1000); color: var(--clr-primary-100); text-transform: lowercase; }
+}
+
+// Draft preview indicator
+.preview-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 10000;
+  translate: -50% 0;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--clr-primary-700);
+  color: var(--clr-primary-100);
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
+  a { color: var(--clr-accent); text-decoration: underline; text-underline-offset: 3px; }
+}

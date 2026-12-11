@@ -14,9 +14,19 @@ import { Media } from './collections/Media'
 import { Categories } from './collections/BlogCategory'
 import { Articles } from './collections/BlogArticle'
 import { SEOPages } from './collections/Pages'
+import { Tags } from './collections/Tags'
+import { Services } from './collections/Services'
+import { CaseStudies } from './collections/CaseStudies'
+import { Contacts } from './collections/Contact'
+import { Documents } from './collections/Documents'
 import { SiteSettings } from './global/SiteSetttings'
 import { TermsOfService } from './global/TermsOfService'
 import { PrivacyPolicy } from './global/PrivacyPolicy'
+import { previewUrl } from './utilities/previewUrl'
+import { adminOrigin, siteOrigin } from './utilities/hosts'
+
+// Both public origins (site + admin subdomain) may call the API with the login cookie
+const origins = [siteOrigin(), adminOrigin()].filter((o): o is string => Boolean(o))
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -37,10 +47,21 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
+    // Live Preview: the site opens beside the editor and refreshes on every save
+    livePreview: {
+      url: ({ data, collectionConfig }) => previewUrl(collectionConfig?.slug, data?.slug),
+      collections: ['articles', 'case-studies', 'services'],
+      breakpoints: [
+        { label: 'Mobile', name: 'mobile', width: 390, height: 844 },
+        { label: 'Tablet', name: 'tablet', width: 768, height: 1024 },
+        { label: 'Desktop', name: 'desktop', width: 1440, height: 900 },
+      ],
+    },
   },
 
-  ...(process.env.ENV_MODE === 'prod' && { cors: [process.env.PUBLIC_CLIENT_URL ?? ''] }),
-  collections: [Users, Media, Categories, Articles, SEOPages],
+  ...(adminOrigin() && { serverURL: adminOrigin() }),
+  ...((process.env.ENV_MODE === 'prod' || adminOrigin()) && { cors: origins, csrf: origins }),
+  collections: [Users, Media, Documents, Categories, Tags, Articles, CaseStudies, Services, Contacts, SEOPages],
   globals: [SiteSettings, PrivacyPolicy, TermsOfService],
   editor: lexicalEditor({
     features: ({ defaultFeatures }) => [
@@ -56,9 +77,8 @@ export default buildConfig({
   db: postgresAdapter({
     pool: {
       connectionString: process.env.PRIVATE_WRITE_DATABASE_URI!,
-      ssl: {
-        rejectUnauthorized: false, // This bypasses the 'local issuer certificate' check
-      },
+      // Managed Postgres needs SSL; set PRIVATE_DATABASE_SSL=false for a local database
+      ssl: process.env.PRIVATE_DATABASE_SSL === 'false' ? false : { rejectUnauthorized: false },
     },
     readReplicas: [process.env.PRIVATE_DATABASE_URI!],
     push: process.env.ENV_MODE === 'dev' ? true : false,
@@ -66,7 +86,7 @@ export default buildConfig({
   sharp,
   plugins: [
     seoPlugin({
-      collections: ['articles', 'seo-pages'], // Add all collections here
+      collections: ['articles', 'case-studies', 'services', 'seo-pages'],
       uploadsCollection: 'media',
       generateTitle: ({ doc, collectionConfig }) => {
         // Check which collection is being processed
@@ -76,7 +96,7 @@ export default buildConfig({
         if (collectionConfig?.slug === 'seo-pages') {
           return `${doc?.page_title || 'Untitled Page'}`
         }
-        return 'Nepaxis'
+        return doc?.title ? `${doc.title} | Nepaxis` : 'Nepaxis'
       },
       generateDescription: ({ doc, collectionConfig }) => {
         if (collectionConfig?.slug === 'articles') {
@@ -85,6 +105,8 @@ export default buildConfig({
         if (collectionConfig?.slug === 'seo-pages') {
           return doc?.page_description || ''
         }
+        if (collectionConfig?.slug === 'case-studies') return doc?.subtitle || ''
+        if (collectionConfig?.slug === 'services') return doc?.shortDescription || ''
         return ''
       },
       generateImage: ({ doc, collectionConfig }) => {
@@ -94,6 +116,7 @@ export default buildConfig({
         if (collectionConfig?.slug === 'seo-pages') {
           return doc?.og_image || null
         }
+        if (collectionConfig?.slug === 'case-studies') return doc?.cover_image || null
         return null
       },
       fields: ({ defaultFields }) => [
@@ -121,6 +144,7 @@ export default buildConfig({
             enabled: true,
             collections: {
               media: true,
+              documents: true,
             },
             token: process.env.PRIVATE_BLOB_READ_WRITE_TOKEN,
           }),
@@ -129,9 +153,8 @@ export default buildConfig({
         ? [
             s3Storage({
               collections: {
-                media: {
-                  disableLocalStorage: true,
-                },
+                media: { disableLocalStorage: true },
+                documents: { disableLocalStorage: true },
               },
               bucket: process.env.PRIVATE_S3_BUCKET_NAME!,
               config: {
@@ -140,8 +163,9 @@ export default buildConfig({
                   secretAccessKey: process.env.PRIVATE_S3_SECRET_ACCESS_KEY!,
                 },
                 region: process.env.PRIVATE_S3_REGION!,
-                forcePathStyle: false,
-                // ... Other S3 configuration
+                // Only for S3-compatible hosts (R2, Spaces, MinIO); AWS S3 leaves this unset
+                ...(process.env.PRIVATE_S3_ENDPOINT && { endpoint: process.env.PRIVATE_S3_ENDPOINT }),
+                forcePathStyle: process.env.PRIVATE_S3_FORCE_PATH_STYLE === 'true',
               },
             }),
           ]

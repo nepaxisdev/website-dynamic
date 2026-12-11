@@ -1,0 +1,40 @@
+@use '../abstracts' as *;
+
+.page-hero {
+  padding-bottom: clamp(40px, 4.4vw, 64px);
+  &__inner { display: flex; flex-direction: column; gap: 16px; }
+}
+
+.service-hero {
+  &__cta { align-self: flex-start; }
+  padding-block: 0;
+  overflow: hidden;
+  &__inner {
+    display: grid;
+    gap: 32px;
+    align-items: center;
+    @include up($bp-lg) { grid-template-columns: minmax(0, 635px) minmax(0, 1fr); min-height: 491px; }
+  }
+  &__copy { display: flex; flex-direction: column; gap: 24px; padding-block: var(--section-py) 0; @include up($bp-lg) { padding-block: 64px; } }
+  &__text { max-width: 417px; }
+  &__media {
+    // Distance from the container's content edge to the screen edge
+    --bleed: calc(var(--gutter) + max(0px, (100vw - var(--page-max)) / 2));
+    position: relative;
+    aspect-ratio: 710 / 491;
+    // Desktop: the image runs to the right edge of the screen; the section clips any scrollbar overshoot
+    @include up($bp-lg) { margin-right: calc(-1 * var(--bleed)); aspect-ratio: auto; align-self: stretch; min-height: 491px; }
+  }
+  // Share stays aligned with the container's right edge
+  &__share { position: absolute; top: 24px; right: var(--bleed); z-index: 1; background: var(--clr-primary-100); @include down($bp-lg) { display: none; } }
+}
+
+// Band lines run edge to edge; the heading sits in the container
+.steps__band { padding-block: 64px; border-block: 1px solid var(--clr-primary-600); h2 { max-width: 635px; } }
+
+.split-head {
+  display: grid;
+  gap: 32px;
+  &--center { align-items: center; }
+  @include up($bp-lg) { grid-template-columns: minmax(0, 417px) minmax(0, 855px); justify-content: space-between; }
+}

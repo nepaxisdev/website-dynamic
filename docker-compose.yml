@@ -24,6 +24,10 @@ services:
       - PRIVATE_MAILCHIMP_API_KEY=${PRIVATE_MAILCHIMP_API_KEY}
       - PRIVATE_AUDIENCE_KEY=${PRIVATE_AUDIENCE_KEY}
 
+      # Cloudflare Turnstile (forms; both must be set to switch it on)
+      - PUBLIC_TURNSTILE_SITE_KEY=${PUBLIC_TURNSTILE_SITE_KEY}
+      - PRIVATE_TURNSTILE_SECRET_KEY=${PRIVATE_TURNSTILE_SECRET_KEY}
+
       # Migration
       - PRIVATE_MIGRATION_TOKEN=${PRIVATE_MIGRATION_TOKEN}
 
@@ -36,8 +40,11 @@ services:
       - PRIVATE_S3_SECRET_ACCESS_KEY=${PRIVATE_S3_SECRET_ACCESS_KEY}
       - PRIVATE_S3_BUCKET_NAME=${PRIVATE_S3_BUCKET_NAME}
       - PRIVATE_S3_ENDPOINT=${PRIVATE_S3_ENDPOINT}
+      - PRIVATE_S3_FORCE_PATH_STYLE=${PRIVATE_S3_FORCE_PATH_STYLE:-false}
 
-      # URLs
+      # URLs: one container serves both hosts (site + admin subdomain)
+      - PUBLIC_SITE_URL=${PUBLIC_SITE_URL:-https://nepaxis.com}
+      - PUBLIC_ADMIN_URL=${PUBLIC_ADMIN_URL:-https://admin.nepaxis.com}
       - PUBLIC_API_URL=${PUBLIC_API_URL}
       - PAYLOAD_PUBLIC_SERVER_URL=${PUBLIC_API_URL}
     restart: unless-stopped
@@ -47,62 +54,10 @@ services:
           "CMD",
           "node",
           "-e",
-          "require('http').get('http://localhost:3000/api', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})",
+          "require('http').get('http://localhost:3010/robots.txt', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)}).on('error', () => process.exit(1))",
         ]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 40s
 
-  frontend:
-    build:
-      context: .
-      dockerfile: ./apps/frontend/Dockerfile
-    ports:
-      - "5173:5173"
-    environment:
-      # Environment
-      - ENV_MODE=${ENV_MODE:-production}
-      - NODE_ENV=production
-
-      # Mailchimp
-      - PRIVATE_MAILCHIMP_API_KEY=${PRIVATE_MAILCHIMP_API_KEY}
-      - PRIVATE_AUDIENCE_KEY=${PRIVATE_AUDIENCE_KEY}
-
-      # Migration
-      - PRIVATE_MIGRATION_TOKEN=${PRIVATE_MIGRATION_TOKEN}
-
-      # Storage
-      - PRIVATE_DELPLOYMENT_STORAGE=${PRIVATE_DELPLOYMENT_STORAGE}
-
-      # S3
-      - PRIVATE_S3_REGION=${PRIVATE_S3_REGION}
-      - PRIVATE_S3_ACCESS_KEY_ID=${PRIVATE_S3_ACCESS_KEY_ID}
-      - PRIVATE_S3_SECRET_ACCESS_KEY=${PRIVATE_S3_SECRET_ACCESS_KEY}
-      - PRIVATE_S3_BUCKET_NAME=${PRIVATE_S3_BUCKET_NAME}
-      - PRIVATE_S3_ENDPOINT=${PRIVATE_S3_ENDPOINT}
-
-      # URLs
-      - PUBLIC_API_URL=${PUBLIC_API_URL}
-      - PUBLIC_CLIENT_URL=${PUBLIC_CLIENT_URL}
-      - PRIVATE_API_KEY=${PRIVATE_API_KEY}`
-
-      # Web3Forms
-      - PUBLIC_WEB3FORMS_ACCESS_KEY=${PUBLIC_WEB3FORMS_ACCESS_KEY}
-
-    depends_on:
-      backend:
-        condition: service_healthy
-    restart: unless-stopped
-    healthcheck:
-      test:
-        [
-          "CMD",
-          "node",
-          "-e",
-          "require('http').get('http://localhost:5173', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})",
-        ]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 20s

@@ -1,0 +1,178 @@
+@use '../abstracts' as *;
+
+// Native select dressed as the design's pill dropdown
+.ui-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 198px;
+
+  select {
+    appearance: none;
+    width: 100%;
+    min-height: 42px;
+    padding: 0 44px 0 20px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--clr-primary-200);
+    background: var(--clr-primary-100);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    @include focus-ring;
+  }
+
+  &__icon {
+    position: absolute;
+    right: 18px;
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+  }
+
+  &--outline select { border-color: var(--clr-primary-300); }
+}
+
+// Pill search input
+.search-input {
+  flex: 0 1 424px;
+  min-width: 0;
+  min-height: 46px;
+  padding: 14px 24px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--clr-primary-200);
+  font-size: 0.875rem;
+  @include focus-ring;
+  &::placeholder { color: var(--clr-primary-500); }
+}
+
+// Underlined form field with floating label
+.field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--clr-primary-200);
+  transition: border-color 0.2s ease;
+
+  &:focus-within { border-color: var(--clr-primary-700); }
+
+  &__label {
+    position: absolute;
+    left: 8px;
+    top: 16px;
+    font-size: 1rem;
+    color: var(--clr-primary-500);
+    pointer-events: none;
+    transform-origin: left top;
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  &__control {
+    width: 100%;
+    padding: 22px 8px 10px;
+    border: 0;
+    background: transparent;
+    font-size: 1rem;
+    outline: none;
+    resize: vertical;
+  }
+  textarea.field__control { min-height: 113px; }
+
+  &__control:focus + .field__label,
+  &__control:not(:placeholder-shown) + .field__label {
+    transform: translateY(-12px) scale(0.75);
+    color: var(--clr-primary-700);
+  }
+
+  // Select variant: label above + chevron
+  &--select {
+    .field__label {
+      position: static;
+      padding: 12px 8px 0;
+      font-size: 0.75rem;
+      color: var(--clr-primary-500);
+    }
+    .field__control {
+      appearance: none;
+      padding: 8px 32px 12px 8px;
+      cursor: pointer;
+    }
+    .field__chevron {
+      position: absolute;
+      right: 8px;
+      bottom: 16px;
+      width: 16px;
+      height: 16px;
+      pointer-events: none;
+    }
+  }
+
+  &__error {
+    padding: 4px 8px 6px;
+    font-size: 0.75rem;
+    color: #c0392b;
+  }
+}
+
+.form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  padding: 24px;
+  background: var(--clr-primary-100);
+  color: var(--clr-primary-700);
+
+  @include up($bp-md) { padding: 24px 48px 24px 24px; }
+
+  &__fields {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__status {
+    font-size: 0.875rem;
+    font-weight: 500;
+    &[data-state='error'] { color: #c0392b; }
+  }
+}
+
+// Inline email + "Done ↵" (newsletter)
+.inline-email {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  background: var(--clr-primary-200);
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    font-size: 1rem;
+    outline: none;
+    &::placeholder { color: var(--clr-primary-500); }
+  }
+
+  &__submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 0;
+    background: none;
+    padding: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--clr-primary-500);
+    svg { width: 14px; height: 14px; }
+    @include hover { color: var(--clr-primary-700); }
+  }
+
+  &--white {
+    padding: 14px 0;
+    background: var(--clr-primary-100);
+    border-bottom: 1px solid var(--clr-primary-300);
+    padding-inline: 16px;
+  }
+}

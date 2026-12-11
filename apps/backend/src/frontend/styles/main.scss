@@ -1,0 +1,20 @@
+// Nepaxis V2 — 7-1 style entry (abstracts → base → layout → components → sections)
+@use 'base/root';
+@use 'base/base';
+@use 'base/type';
+@use 'layout/container';
+@use 'layout/header';
+@use 'layout/footer';
+@use 'components/button';
+@use 'components/tag';
+@use 'components/form';
+@use 'components/cards';
+@use 'components/misc';
+@use 'components/richtext';
+@use 'sections/home';
+@use 'sections/cta';
+@use 'sections/blog';
+@use 'sections/service';
+@use 'sections/case-study';
+@use 'sections/pages';
+@use 'sections/about';

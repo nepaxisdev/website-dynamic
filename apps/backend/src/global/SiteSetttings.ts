@@ -104,6 +104,34 @@ export const SiteSettings: GlobalConfig = {
           ],
         },
         {
+          name: 'offices',
+          label: 'Offices & Contact',
+          fields: [
+            { name: 'general_email', type: 'email', admin: { description: 'Footer "Business" email.' } },
+            { name: 'whatsapp_number', type: 'text', admin: { description: 'International format, digits only, e.g. 971561448979.' } },
+            { name: 'booking_url', type: 'text', admin: { description: 'Link for "Book a free 15-min call". Falls back to the contact page.' } },
+            {
+              name: 'locations',
+              type: 'array',
+              maxRows: 4,
+              fields: [
+                { name: 'name', type: 'text', required: true },
+                { name: 'email', type: 'email' },
+                { name: 'phone', type: 'text' },
+                { name: 'address', type: 'textarea' },
+              ],
+            },
+            {
+              name: 'brochures',
+              type: 'group',
+              fields: [
+                { name: 'brief', type: 'upload', relationTo: 'documents' },
+                { name: 'extensive', type: 'upload', relationTo: 'documents' },
+              ],
+            },
+          ],
+        },
+        {
           name: 'page_seo',
           fields: [
             {
