@@ -19,13 +19,13 @@
     justify-content: space-between;
     align-items: flex-start;
     gap: 16px;
-    aspect-ratio: 635 / 480;
+    aspect-ratio: 3 / 4;
     padding: clamp(24px, 3.3vw, 48px) clamp(20px, 2.5vw, 36px);
     overflow: hidden;
     isolation: isolate;
     &::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, #00000033, transparent); z-index: -1; }
   }
-  &__bg { position: absolute; inset: 0; z-index: -2; }
+  &__bg { position: absolute; inset: 0; z-index: -2; img { object-position: bottom center; } }
   &__label { color: var(--clr-accent); font-weight: 500; margin-bottom: 4px; }
   &__city { font-family: var(--ff-heading); font-weight: 700; font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem); line-height: 1.2; text-transform: uppercase; letter-spacing: -0.02em; }
 
