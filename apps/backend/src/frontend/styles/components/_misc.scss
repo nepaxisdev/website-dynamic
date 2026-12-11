@@ -138,9 +138,9 @@
   font-size: 1.1875rem;
   line-height: 1;
   > span { padding: 8px 6px; }
-  // Hours / minutes / seconds each flip on their own (GSAP in LiveClock)
-  &__unit { perspective: 160px; color: var(--clr-primary-700); font-variant-numeric: tabular-nums; }
-  &__face { display: inline-block; min-width: 2ch; text-align: center; transform-origin: 50% 50%; backface-visibility: hidden; }
+  // Hours / minutes / seconds each animate on their own (GSAP in LiveClock); clip so digits slide in and out of the box
+  &__unit { display: inline-block; overflow: hidden; color: var(--clr-primary-700); font-variant-numeric: tabular-nums; }
+  &__face { display: inline-block; min-width: 2ch; text-align: center; }
   &__hrs { background: var(--clr-accent); }
   &__mins { background: var(--clr-primary-300); }
   &__secs { background: var(--clr-primary-100); }

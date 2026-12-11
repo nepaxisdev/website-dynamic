@@ -17,7 +17,7 @@ function parts(timeZone: string): Parts {
   return { hrs: get('hour'), mins: get('minute'), secs: get('second'), ampm: get('dayPeriod').toLowerCase() }
 }
 
-/** One segment of the clock: flips down to the new value whenever it changes. */
+/** One segment of the clock: the old value rises and fades out, the new one rises in from below. */
 function FlipUnit({ value, className }: { value: string | undefined; className: string }) {
   const face = useRef<HTMLSpanElement>(null)
   const shown = useRef<string | null>(null)
@@ -32,23 +32,23 @@ function FlipUnit({ value, className }: { value: string | undefined; className: 
     }
     if (first || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       gsap.killTweensOf(el)
-      gsap.set(el, { rotationX: 0 })
+      gsap.set(el, { yPercent: 0, autoAlpha: 1 })
       set()
       return
     }
     gsap.killTweensOf(el)
     gsap
       .timeline()
-      .to(el, { rotationX: -90, duration: 0.16, ease: 'power1.in' })
+      .to(el, { yPercent: -60, autoAlpha: 0, duration: 0.18, ease: 'power2.in' })
       .add(set)
-      .fromTo(el, { rotationX: 90 }, { rotationX: 0, duration: 0.26, ease: 'back.out(1.6)' })
+      .fromTo(el, { yPercent: 60, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.28, ease: 'power2.out' })
   }, [value])
 
   useEffect(() => () => gsap.killTweensOf(face.current), [])
 
   return (
     <span className={`clock__unit ${className}`}>
-      {/* The text is owned by the effect above so the flip can swap it mid-animation */}
+      {/* The text is owned by the effect above so the swap can happen mid-animation */}
       <span ref={face} className="clock__face">
         --
       </span>
@@ -56,7 +56,7 @@ function FlipUnit({ value, className }: { value: string | undefined; className: 
   )
 }
 
-/** Current local time in a city, ticking every second with a flip on each changed segment. */
+/** Current local time in a city, ticking every second; changed segments slide up and fade. */
 export function LiveClock({ timeZone, label }: { timeZone: string; label: string }) {
   const [now, setNow] = useState<Parts | null>(null)
   useEffect(() => {
