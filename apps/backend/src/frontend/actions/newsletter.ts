@@ -32,8 +32,12 @@ export async function subscribe(_prev: NewsletterState, fd: FormData): Promise<N
       cache: 'no-store',
     })
     if (res.ok) return { status: 'success', message: "You're subscribed. Thanks!" }
-    const body = (await res.json().catch(() => ({}))) as { title?: string }
+    const body = (await res.json().catch(() => ({}))) as { title?: string; detail?: string }
     if (body.title === 'Member Exists') return { status: 'success', message: "You're already subscribed." }
+    // Keep Mailchimp's reason in the server log; visitors get a short message.
+    console.error(`Mailchimp subscribe failed: ${res.status} ${body.title ?? ''} - ${body.detail ?? ''}`)
+    if (res.status === 401 || res.status === 403 || res.status === 404)
+      return { status: 'error', message: 'Subscriptions are unavailable right now.', ts: Date.now() }
     return { status: 'error', message: 'Could not subscribe this email. Please try another.', ts: Date.now() }
   } catch {
     return { status: 'error', message: 'Network error. Please try again.', ts: Date.now() }
