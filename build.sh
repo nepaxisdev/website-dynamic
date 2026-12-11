@@ -6,25 +6,20 @@ REPO="nepaxis"
 VERSION="1.3.0"
 
 # Initial State
-BUILD_FRONTEND=false
 BUILD_BACKEND=false
 PUSH_FLAG="--load"
 
 # Parse flags
-while getopts "fbp" opt; do
+while getopts "bp" opt; do
     case $opt in
-        f) BUILD_FRONTEND=true ;;
         b) BUILD_BACKEND=true ;;
         p) PUSH_FLAG="--push" ;;
-        *) echo "Usage: $0 [-f] [-b] [-p]"; exit 1 ;;
+        *) echo "Usage: $0 [-b] [-p]"; exit 1 ;;
     esac
 done
 
-# If neither -f nor -b is specified, build both
-if [ "$BUILD_FRONTEND" = false ] && [ "$BUILD_BACKEND" = false ]; then
-    BUILD_FRONTEND=true
-    BUILD_BACKEND=true
-fi
+# The site (frontend + CMS) is one Next app, so the backend image is the only one
+BUILD_BACKEND=true
 
 # Ensure builder exists
 docker buildx create --name amd64builder --use 2>/dev/null || docker buildx use amd64builder
@@ -40,17 +35,6 @@ if [ "$BUILD_BACKEND" = true ]; then
         -f apps/backend/Dockerfile \
         -t $DOCKER_USERNAME/$REPO:backend-latest \
         -t $DOCKER_USERNAME/$REPO:backend-v$VERSION \
-        $PUSH_FLAG .
-fi
-
-# Frontend Build
-if [ "$BUILD_FRONTEND" = true ]; then
-    echo "📦 Building frontend..."
-    docker buildx build \
-        --platform linux/amd64 \
-        -f apps/frontend/Dockerfile \
-        -t $DOCKER_USERNAME/$REPO:frontend-latest \
-        -t $DOCKER_USERNAME/$REPO:frontend-v$VERSION \
         $PUSH_FLAG .
 fi
 
