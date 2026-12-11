@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { autoAltText } from '../hooks/autoAltText'
 
 export const Media: CollectionConfig = {
   slug: 'media',
@@ -8,8 +9,12 @@ export const Media: CollectionConfig = {
   admin: {
     group: 'Base',
   },
+  hooks: {
+    beforeChange: [autoAltText],
+  },
   upload: {
-    disableLocalStorage: true,
+    // Local disk only when no cloud storage adapter is configured
+    disableLocalStorage: Boolean(process.env.PRIVATE_DELPLOYMENT_STORAGE),
     imageSizes: [
       {
         name: 'thumbnail',

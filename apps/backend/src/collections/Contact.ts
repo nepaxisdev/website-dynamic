@@ -1,63 +1,75 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionAfterChangeHook, CollectionConfig } from 'payload'
+import { authenticated } from '../access/published'
+
+/** Sends a notification email for new submissions when an email adapter and recipient are configured. */
+const notifyTeam: CollectionAfterChangeHook = async ({ doc, operation, req }) => {
+  const to = process.env.PRIVATE_CONTACT_NOTIFY_EMAIL
+  if (operation !== 'create' || !to || !req.payload.email) return doc
+  try {
+    await req.payload.sendEmail({
+      to,
+      subject: `New enquiry from ${doc.fullName}`,
+      text: [
+        `Name: ${doc.fullName}`,
+        `Company: ${doc.company ?? '-'}`,
+        `Email: ${doc.email ?? '-'}`,
+        `Phone: ${doc.phone ?? '-'}`,
+        `Service: ${doc.service ?? '-'}`,
+        `Page: ${doc.sourcePage ?? '-'}`,
+        '',
+        doc.message ?? '',
+      ].join('\n'),
+    })
+  } catch (err) {
+    req.payload.logger.error({ err }, 'Contact notification failed')
+  }
+  return doc
+}
 
 export const Contacts: CollectionConfig = {
   slug: 'contacts',
   admin: {
     useAsTitle: 'fullName',
-    defaultColumns: ['fullName', 'email', 'companyName', 'createdAt'],
+    group: 'Leads',
+    defaultColumns: ['fullName', 'company', 'email', 'phone', 'status', 'createdAt'],
   },
   access: {
-    create: () => true, // Allow public submissions
-    read: ({ req: { user } }) => !!user, // Only authenticated users can read
-    update: ({ req: { user } }) => !!user,
-    delete: ({ req: { user } }) => !!user,
+    create: () => true,
+    read: authenticated,
+    update: authenticated,
+    delete: authenticated,
   },
+  hooks: { afterChange: [notifyTeam] },
   fields: [
+    { name: 'fullName', type: 'text', required: true, maxLength: 100 },
+    { name: 'company', type: 'text', maxLength: 100 },
     {
-      name: 'fullName',
-      type: 'text',
-      required: true,
+      type: 'row',
+      fields: [
+        {
+          name: 'email',
+          type: 'email',
+          validate: (val: unknown, { siblingData }: { siblingData: Record<string, unknown> }) =>
+            val || siblingData?.phone ? true : 'Enter an email or a phone number',
+        },
+        {
+          name: 'phone',
+          type: 'text',
+          validate: (val: unknown) =>
+            !val || /^[0-9+\-\s()]{7,20}$/.test(String(val)) ? true : 'Enter a valid phone number',
+        },
+      ],
     },
+    { name: 'service', type: 'text', maxLength: 100 },
+    { name: 'message', type: 'textarea', maxLength: 4000 },
     {
-      name: 'email',
-      type: 'email',
-      required: true,
-      validate: (val: string | null | undefined) => {
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-        if (!val) {
-          return 'Enter a valid email'
-        }
-        return emailRegex.test(val) ? true : 'Enter a valid email'
-      },
+      name: 'status',
+      type: 'select',
+      defaultValue: 'new',
+      options: ['new', 'contacted', 'closed'].map((v) => ({ label: v, value: v })),
+      admin: { position: 'sidebar' },
     },
-    {
-      name: 'companyName',
-      type: 'text',
-      required: false, // Optional but validated if present
-      validate: (val: string | null | undefined) => {
-        if (val && val.length < 2) return 'Company Name must be at least 2 characters'
-        return true
-      },
-    },
-    {
-      name: 'phoneNumber',
-      type: 'text',
-      required: false,
-      validate: (val: string | null | undefined) => {
-        if (!val) return true
-        const phoneRegex = /^[0-9+\-\s()]{7,}$/
-        return phoneRegex.test(val) ? true : 'Enter a valid phone number'
-      },
-    },
-    {
-      name: 'message',
-      type: 'textarea',
-      required: false,
-      validate: (val: string | null | undefined) => {
-        if (val && val.length < 5) return 'Message must be at least 5 characters'
-        return true
-      },
-    },
+    { name: 'sourcePage', type: 'text', admin: { position: 'sidebar', readOnly: true } },
   ],
   timestamps: true,
 }

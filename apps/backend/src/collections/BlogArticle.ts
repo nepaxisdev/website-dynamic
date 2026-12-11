@@ -1,37 +1,9 @@
 import { lexicalEditor, EXPERIMENTAL_TableFeature } from '@payloadcms/richtext-lexical'
-import type { Access, Where } from 'payload'
+import { publishedReadAccess } from '../access/published'
+import { publishedAtField } from '../fields/publishedAt'
 import type { CollectionConfig } from 'payload'
 import { slugField } from 'payload'
 
-const readAccess: Access = ({ req: { user } }) => {
-  if (!user) return false
-
-  const strategy = (user as any)._strategy
-
-  if (strategy === 'local-jwt') return true
-
-  const query: Where = {
-    and: [
-      {
-        _status: {
-          equals: 'published',
-        },
-      },
-      {
-        or: [
-          {
-            publishedAt: {
-              less_than_equal: new Date().toISOString(),
-            },
-          },
-          { publishedAt: { exists: false } }, // treat null as "publish immediately"
-        ],
-      },
-    ],
-  }
-
-  return query
-}
 export const Articles: CollectionConfig = {
   slug: 'articles',
   admin: {
@@ -40,8 +12,9 @@ export const Articles: CollectionConfig = {
     defaultColumns: ['title', '_status', 'publishedAt', 'updatedAt'],
   },
   access: {
-    read: readAccess,
+    read: publishedReadAccess,
   },
+  defaultSort: '-publishedAt',
   versions: {
     drafts: {
       autosave: {
@@ -56,16 +29,9 @@ export const Articles: CollectionConfig = {
     { name: 'short_quote', type: 'text', maxLength: 65, label: 'Short Quote', required: true },
     {
       name: 'tags',
-      type: 'array',
-      required: false,
-      fields: [
-        {
-          name: 'tag',
-          type: 'text',
-          maxLength: 40,
-          required: false,
-        },
-      ],
+      type: 'relationship',
+      relationTo: 'tags',
+      hasMany: true,
     },
     {
       name: 'category',
@@ -93,26 +59,6 @@ export const Articles: CollectionConfig = {
       relationTo: 'media',
       required: true,
     },
-    {
-      name: 'publishedAt',
-      type: 'date',
-      label: 'Schedule Publish',
-      timezone: {
-        defaultTimezone: 'Asia/Kathmandu',
-        supportedTimezones: [
-          { label: 'Nepal (NPT +5:45)', value: 'Asia/Kathmandu' },
-          { label: 'Dubai (GST +4:00)', value: 'Asia/Dubai' },
-        ],
-      },
-      defaultValue: () => new Date().toISOString(),
-
-      admin: {
-        description: 'Leave as-is to publish immediately, or set a future date to schedule.',
-        date: {
-          pickerAppearance: 'dayAndTime',
-        },
-        position: 'sidebar',
-      },
-    },
+    publishedAtField,
   ],
 }

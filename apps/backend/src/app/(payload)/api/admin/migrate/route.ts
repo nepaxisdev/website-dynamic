@@ -4,7 +4,9 @@ import configPromise from '@payload-config'
 export async function GET(req: Request) {
 	const token = req.headers.get('x-migration-token')
 
-	if (token !== process.env.MIGRATION_TOKEN) {
+	const expected = process.env.PRIVATE_MIGRATION_TOKEN ?? process.env.MIGRATION_TOKEN
+
+	if (!expected || token !== expected) {
 		return Response.json({ error: 'Unauthorized' }, { status: 401 })
 	}
 
