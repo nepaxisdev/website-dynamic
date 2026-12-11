@@ -43,6 +43,17 @@ a.tag, button.tag { cursor: pointer; transition: background-color 0.2s ease; }
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  > .chip[hidden] { display: none; }
+}
+// "N more" / "Show less" toggle at the end of a capped chip list
+.chip--more {
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: var(--clr-primary-100);
+  border-color: var(--clr-primary-300);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .tag-list {

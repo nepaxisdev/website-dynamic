@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Button } from '@/frontend/components/Button'
 import { CtaSection } from '@/frontend/components/CtaSection'
 import { Pagination } from '@/frontend/components/Pagination'
+import { ChipOverflow } from '@/frontend/components/ChipOverflow'
 import { Chip } from '@/frontend/components/Tag'
 import { ArticleCard } from '@/frontend/components/cards/ArticleCard'
 import { Select } from '@/frontend/components/forms/Select'
@@ -68,7 +69,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
           {tags.length > 0 && (
             <div className="blog-hero__tags">
               <p className="t-medium">Filter by your interests.</p>
-              <nav className="chip-list" aria-label="Filter by tag">
+              <ChipOverflow label="Filter by tag" lines={3}>
                 <Chip href={`/blog${withParams(base, { tags: null, page: null })}`} active={!activeTags.length} removable={false}>
                   All
                 </Chip>
@@ -77,7 +78,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
                     {t.name}
                   </Chip>
                 ))}
-              </nav>
+              </ChipOverflow>
             </div>
           )}
         </div>
