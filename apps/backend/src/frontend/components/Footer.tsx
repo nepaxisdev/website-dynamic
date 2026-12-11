@@ -105,7 +105,9 @@ export function Footer({ site }: { site: Site }) {
             </div>
           </div>
         </div>
-        <p className="site-footer__copy">© Nepaxis Technologies, LLC | {new Date().getFullYear()}</p>
+        <p className="site-footer__copy">
+          © Nepaxis Technologies, LLC | {new Date().getFullYear()} · <Link href="/privacy-policy">Privacy Policy</Link> · <Link href="/terms-of-service">Terms of Service</Link>
+        </p>
       </div>
     </footer>
   )

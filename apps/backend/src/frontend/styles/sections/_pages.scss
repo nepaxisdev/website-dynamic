@@ -28,3 +28,25 @@
 
 // 404
 .not-found { min-height: 60vh; display: grid; place-items: center; text-align: center; .stack { gap: 24px; align-items: center; } }
+
+.check-list--dark .check-list__icon { color: var(--clr-primary-700); }
+
+.contact-hero {
+  &__copy { display: flex; flex-direction: column; gap: 24px; }
+  &__quick {
+    display: grid;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid var(--clr-primary-300);
+    @include up($bp-sm) { grid-template-columns: repeat(3, auto); justify-content: start; column-gap: 40px; }
+    dt { margin-bottom: 6px; color: var(--clr-primary-500); }
+    a { text-decoration: underline; text-underline-offset: 3px; @include hover { color: var(--clr-accent-dark); } }
+  }
+  &__form .form-card { border: 1px solid var(--clr-primary-300); }
+}
+.contact-offices__note { max-width: 24rem; }
+.office-grid--wide { @include up($bp-xl) { grid-template-columns: repeat(2, 1fr); } }
+.office-card {
+  &__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  &__links { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
+}

@@ -174,3 +174,7 @@ export async function getNextCaseStudy(current: CaseStudy) {
     return newest.docs[0] ?? null
   }, null)
 }
+
+export const getLegal = cache((slug: 'privacy-policy' | 'terms-of-service') =>
+  safe(async () => (await getClient()).findGlobal({ slug, depth: 1, draft: false }), null),
+)
