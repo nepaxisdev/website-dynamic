@@ -29,7 +29,8 @@
   &__share { position: absolute; top: 24px; right: var(--bleed); z-index: 1; background: var(--clr-primary-100); @include down($bp-lg) { display: none; } }
 }
 
-.steps__band { padding-block: 64px; border-bottom: 1px solid var(--clr-primary-600); h2 { max-width: 635px; } }
+// Band lines run edge to edge; the heading sits in the container
+.steps__band { padding-block: 64px; border-block: 1px solid var(--clr-primary-600); h2 { max-width: 635px; } }
 
 .split-head {
   display: grid;
@@ -37,3 +38,4 @@
   &--center { align-items: center; }
   @include up($bp-lg) { grid-template-columns: minmax(0, 417px) minmax(0, 855px); justify-content: space-between; }
 }
+.steps .grid--flush { border-top: 0; }

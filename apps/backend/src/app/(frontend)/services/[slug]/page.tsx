@@ -94,10 +94,12 @@ export default async function ServicePage({ params }: Props) {
 
       {s.steps.length > 0 && (
         <section className="section--dark steps" data-theme="dark">
-          <div className="container steps__band">
-            <h2 className="h-section" data-reveal="split">
-              {s.stepsHeading}
-            </h2>
+          <div className="steps__band">
+            <div className="container">
+              <h2 className="h-section" data-reveal="split">
+                {s.stepsHeading}
+              </h2>
+            </div>
           </div>
           <div className="container">
             <div className="grid grid--4 grid--flush" style={{ paddingTop: 0 }} data-reveal="stagger">
