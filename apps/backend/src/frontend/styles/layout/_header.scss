@@ -57,11 +57,11 @@
     @include down($bp-sm) { display: none; }
   }
 
-  // Open state forces the dark bar so it reads over the card
+  // Open state uses the light bar to match the light menu card
   &.is-open {
-    --hdr-bg: var(--clr-primary-700);
-    --hdr-fg: var(--clr-primary-100);
-    --hdr-border: var(--clr-primary-600);
+    --hdr-bg: var(--clr-primary-100);
+    --hdr-fg: var(--clr-primary-700);
+    --hdr-border: var(--clr-primary-200);
   }
 }
 
@@ -79,7 +79,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: color-mix(in srgb, var(--clr-primary-700) 10%, transparent);
+      background: color-mix(in srgb, var(--clr-primary-100) 80%, transparent);
       backdrop-filter: blur(1rem);
       opacity: 0;
       transition: opacity 0.3s linear;
@@ -99,9 +99,10 @@
     margin-top: var(--offset);
     padding: 2rem;
     border-radius: var(--card-radius);
-    border: 1px solid color-mix(in srgb, var(--clr-primary-500) 50%, transparent);
-    background: var(--clr-primary-700);
-    color: var(--clr-primary-100);
+    border: 1px solid var(--clr-primary-200);
+    background: var(--clr-primary-100);
+    color: var(--clr-primary-700);
+    box-shadow: 0 24px 60px -24px rgb(21 21 21 / 0.25);
     overflow-y: auto;
     clip-path: inset(0 0 100% 100% round var(--card-radius));
     transition: clip-path 0.6s cubic-bezier(0.53, 0, 0, 1);
@@ -123,14 +124,14 @@
     padding: 0.15em;
     font-family: var(--ff-heading);
     font-weight: 500;
-    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
     line-height: 1.2;
     text-transform: uppercase;
     letter-spacing: -0.01em;
     transition: color 0.15s ease;
 
     @include hover { color: var(--clr-primary-400); }
-    &[aria-current='page'] { color: var(--clr-accent); }
+    &[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--clr-accent-dark); text-decoration-thickness: 3px; text-underline-offset: 6px; }
   }
 
   &__socials {
@@ -138,7 +139,7 @@
     flex-wrap: wrap;
     gap: 1rem 1.5rem;
     margin-bottom: 2rem;
-    a { color: var(--clr-primary-100); @include hover { color: var(--clr-accent); } }
+    a { color: var(--clr-primary-700); @include hover { color: var(--clr-accent-dark); } }
     svg { width: 25px; height: 25px; }
   }
 
@@ -148,8 +149,8 @@
     @include up($bp-lg) { grid-template-columns: 1fr 1fr; }
 
     h3 { @include label-font; margin-bottom: 0.5rem; }
-    p, address { font-size: 0.875rem; line-height: 1.5; color: var(--clr-primary-300); }
-    a { text-decoration: underline; text-underline-offset: 3px; color: var(--clr-primary-100); }
+    p, address { font-size: 0.875rem; line-height: 1.5; color: var(--clr-primary-500); }
+    a { text-decoration: underline; text-underline-offset: 3px; color: var(--clr-primary-700); }
   }
 }
 

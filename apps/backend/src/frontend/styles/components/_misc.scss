@@ -10,25 +10,29 @@
 
   &__item {
     border-bottom: 1px solid var(--clr-primary-200);
-    padding-block: 20px;
-
     &[open] .faq__chevron { transform: rotate(180deg); }
   }
+  // The whole row is the click target
   &__q {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 16px;
+    padding: 20px 16px;
+    margin-inline: -16px;
     font-size: 1.25rem;
     font-weight: 500;
     line-height: 1.2;
     cursor: pointer;
     list-style: none;
+    transition: background-color 0.2s ease;
     &::-webkit-details-marker { display: none; }
+    @include hover { background: var(--clr-bg-hover); }
+    @include focus-ring;
   }
   &__chevron { flex: none; width: 20px; height: 20px; transition: transform 0.3s ease; }
   &__a {
-    padding-top: 12px;
+    padding-bottom: 20px;
     font-size: 1rem;
     line-height: 1.7;
     color: var(--clr-primary-600);

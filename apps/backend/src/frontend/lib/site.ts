@@ -73,10 +73,9 @@ export type Site = Awaited<ReturnType<typeof getSite>>
 
 export const NAV_LINKS = [
   { href: '/', label: 'Home' },
-  { href: '/about', label: 'About Us' },
+  { href: '/about', label: 'About' },
   { href: '/services', label: 'Services' },
-  { href: '/case-studies', label: 'Our Works' },
-  { href: '/#approach', label: 'Our Approach' },
+  { href: '/case-studies', label: 'Works' },
   { href: '/blog', label: 'Blog' },
   { href: '/contact', label: 'Contact' },
 ] as const
