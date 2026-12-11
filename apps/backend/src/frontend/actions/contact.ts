@@ -2,11 +2,16 @@
 
 import { headers } from 'next/headers'
 import { getClient } from '../lib/payload'
+import { verifyTurnstile } from '../lib/turnstile'
 
 export type FormState = {
   status: 'idle' | 'success' | 'error'
   message?: string
   errors?: Partial<Record<string, string>>
+  /** What was submitted, so the form can show it again after an error (React resets form fields after an action). */
+  values?: Partial<Record<string, string>>
+  /** Changes on every response so the form remounts with `values` as its defaults. */
+  ts?: number
 }
 
 const str = (fd: FormData, k: string, max = 200) => String(fd.get(k) ?? '').trim().slice(0, max)
@@ -38,14 +43,18 @@ export async function submitContact(_prev: FormState, fd: FormData): Promise<For
 
   const errors: FormState['errors'] = {}
   if (data.fullName.length < 2) errors.fullName = 'Please enter your name.'
-  if (!data.email && !data.phone) errors.phone = 'Add a phone number or an email so we can reply.'
+  // The short "consultation" form has no email field, so only ask for what the visitor can actually fill in.
+  if (!data.email && !data.phone) errors.phone = fd.has('email') ? 'Add a phone number or an email so we can reply.' : 'Add a phone or WhatsApp number so we can reply.'
   if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) errors.email = 'Enter a valid email.'
   if (data.phone && !/^[0-9+\-\s()]{7,20}$/.test(data.phone)) errors.phone = 'Enter a valid phone number.'
-  if (Object.keys(errors).length) return { status: 'error', message: 'Please check the highlighted fields.', errors }
+  const values = { ...data, sourcePage: undefined }
+  if (Object.keys(errors).length) return { status: 'error', message: 'Please check the highlighted fields.', errors, values, ts: Date.now() }
 
   const h = await headers()
   const ip = h.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local'
-  if (throttled(ip)) return { status: 'error', message: 'Too many requests. Please try again in a few minutes.' }
+  if (throttled(ip)) return { status: 'error', message: 'Too many requests. Please try again in a few minutes.', values, ts: Date.now() }
+  if (!(await verifyTurnstile(fd, ip)))
+    return { status: 'error', message: 'We could not confirm you are human. Please try again.', values, ts: Date.now() }
 
   try {
     const payload = await getClient()
@@ -63,6 +72,6 @@ export async function submitContact(_prev: FormState, fd: FormData): Promise<For
     return { status: 'success', message: "Thanks! We've got your details and will reply within one working day." }
   } catch (err) {
     console.error('Contact submission failed', err)
-    return { status: 'error', message: 'Something went wrong. Please try WhatsApp or email us instead.' }
+    return { status: 'error', message: 'Something went wrong. Please try WhatsApp or email us instead.', values, ts: Date.now() }
   }
 }

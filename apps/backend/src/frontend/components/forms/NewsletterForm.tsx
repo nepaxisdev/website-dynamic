@@ -4,6 +4,7 @@ import { useActionState } from 'react'
 import { subscribe, type NewsletterState } from '../../actions/newsletter'
 import { Button } from '../Button'
 import { Icon } from '../Icon'
+import { Turnstile } from './Turnstile'
 
 const initial: NewsletterState = { status: 'idle' }
 
@@ -23,6 +24,7 @@ export function NewsletterForm({ variant = 'inline' }: { variant?: 'inline' | 'c
           Done <Icon name="corner-down-left" />
         </button>
       </div>
+      <Turnstile resetKey={state.ts} />
       {variant === 'card' && (
         <Button type="submit" variant="black" block disabled={pending}>
           {pending ? 'Subscribing…' : 'Subscribe now'}

@@ -7,6 +7,8 @@ import { Footer } from '@/frontend/components/Footer'
 import { Header } from '@/frontend/components/Header'
 import { Motion } from '@/frontend/components/Motion'
 import { PreviewBar } from '@/frontend/components/PreviewBar'
+import { TurnstileProvider } from '@/frontend/components/forms/Turnstile'
+import { turnstileEnabled } from '@/frontend/lib/turnstile'
 import { siteUrl } from '@/frontend/lib/format'
 import { adminOrigin } from '@/utilities/hosts'
 import { NAV_LINKS, getSite } from '@/frontend/lib/site'
@@ -43,6 +45,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
   return (
     <html lang="en" className={generalSans.variable}>
       <body>
+        <TurnstileProvider siteKey={turnstileEnabled() ? process.env.PUBLIC_TURNSTILE_SITE_KEY : undefined}>
         <a href="#main" className="skip-link">
           Skip to content
         </a>
@@ -62,6 +65,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
           <Footer site={site} />
         </Motion>
         {preview && <PreviewBar serverURL={adminOrigin() ?? siteUrl()} />}
+        </TurnstileProvider>
       </body>
     </html>
   )
