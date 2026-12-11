@@ -16,13 +16,8 @@
     @include up($bp-md) { grid-template-columns: repeat(2, 1fr); }
     @include up($bp-xl) { grid-template-columns: repeat(4, 1fr); }
   }
-  // Touching cards with single 1px lines: the 1px gaps show the line colour, the outer frame is the grid's border
-  &--flush {
-    --flush-line: var(--clr-primary-600);
-    gap: 1px;
-    background: var(--flush-line);
-    border: 1px solid var(--flush-line);
-  }
+  // Touching cards with single 1px lines: every card draws its right border, the first also its left
+  &--flush { --flush-line: var(--clr-primary-600); }
   &--5 {
     @include up($bp-md) { grid-template-columns: repeat(2, 1fr); }
     @include up($bp-lg) { grid-template-columns: repeat(3, 1fr); }
@@ -243,5 +238,9 @@
   .service-card { min-height: 320px; }
 }
 
-// Cards inside a flush grid draw no border of their own (the grid draws the lines)
-.grid.grid--flush > * { border: 0; }
+// Cards inside a flush grid: right border on each, left border on the first, so no line is doubled
+.grid.grid--flush > * {
+  border: 0;
+  border-right: 1px solid var(--flush-line);
+  &:first-child { border-left: 1px solid var(--flush-line); }
+}

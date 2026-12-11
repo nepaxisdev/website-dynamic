@@ -38,4 +38,3 @@
   &--center { align-items: center; }
   @include up($bp-lg) { grid-template-columns: minmax(0, 417px) minmax(0, 855px); justify-content: space-between; }
 }
-.steps .grid--flush { border-top: 0; }
