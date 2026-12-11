@@ -111,6 +111,11 @@ async function run() {
   // Tags + categories
   const tagIds: Record<string, number> = {}
   for (const t of TAGS) tagIds[t] = await upsertBySlug(payload, 'tags', slugify(t), { name: t })
+  // SEED_SCOPE=core: services + tags only (no demo articles, categories, case studies or media).
+  if (process.env.SEED_SCOPE === 'core') {
+    log('tags ready; SEED_SCOPE=core, skipping demo articles and case studies')
+    process.exit(0)
+  }
   const catIds: Record<string, number> = {}
   for (const c of new Set(ARTICLES.map((a) => a.category))) catIds[c] = await upsertBySlug(payload, 'categories', slugify(c), { name: c })
   log('tags and categories ready')
