@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { Button } from '@/frontend/components/Button'
 import { CtaSection } from '@/frontend/components/CtaSection'
 import { MediaImg, StaticImg } from '@/frontend/components/Img'
+import { ConsultButton } from '@/frontend/components/ConsultButton'
 import { ShareBox } from '@/frontend/components/ShareBox'
 import { CaseCard } from '@/frontend/components/cards/CaseCard'
 import { DeliverableCard, StepCard } from '@/frontend/components/cards/NumCard'
@@ -60,9 +60,9 @@ export default async function ServicePage({ params }: Props) {
               {s.heroTitle}
             </h1>
             <p className="service-hero__text">{s.heroDescription}</p>
-            <Button href="#contact-form" variant="black" style={{ alignSelf: 'flex-start' }}>
+            <ConsultButton service={s.title} className="service-hero__cta">
               Book a free consultation
-            </Button>
+            </ConsultButton>
           </div>
           <div className="service-hero__media">
             <ShareBox url={url} title={s.title} text={s.heroDescription} heading="Share This Page" className="service-hero__share" />

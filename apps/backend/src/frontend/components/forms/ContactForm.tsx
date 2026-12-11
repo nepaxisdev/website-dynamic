@@ -23,6 +23,8 @@ export function ContactForm({ variant = 'consultation', services, submitLabel = 
   const [state, action, pending] = useActionState(submitContact, initial)
   const pathname = usePathname()
   const e = state.errors ?? {}
+  // Make sure the page's own service is always selectable, even if its title differs from the list.
+  const options = defaultService && !services.some((o) => o.value === defaultService) ? [{ value: defaultService, label: defaultService }, ...services] : services
 
   if (state.status === 'success') {
     return (
@@ -40,10 +42,7 @@ export function ContactForm({ variant = 'consultation', services, submitLabel = 
         <TextField label="Company" name="company" autoComplete="organization" error={e.company} />
         {variant !== 'consultation' && <TextField label="Work Email" name="email" type="email" autoComplete="email" error={e.email} />}
         <TextField label="Phone or WhatsApp" name="phone" type="tel" autoComplete="tel" error={e.phone} />
-        {variant === 'technical' && <input type="hidden" name="service" value={defaultService ?? ''} />}
-        {variant !== 'technical' && (
-          <SelectField label="What do you need help with?" name="service" options={services} defaultValue={defaultService ?? ''} />
-        )}
+        <SelectField label={variant === 'technical' ? 'Service' : 'What do you need help with?'} name="service" options={options} defaultValue={defaultService ?? ''} />
         {variant !== 'consultation' && <TextAreaField label="Specifics" name="message" rows={4} error={e.message} />}
         <input type="hidden" name="sourcePage" value={pathname} />
         <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px' }}>
