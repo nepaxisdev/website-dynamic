@@ -50,3 +50,28 @@
   &__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   &__links { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
 }
+
+// Services page: "In brief" heading beside its text
+.brief__head { @include up($bp-lg) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 635px); align-items: end; } }
+
+// About page team
+.team__group {
+  display: grid;
+  gap: 16px;
+  & + & { margin-top: var(--stack-gap); }
+}
+.team-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--clr-primary-100);
+  border: 1px solid var(--clr-primary-300);
+
+  &__photo {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--clr-primary-300);
+    img { object-position: top; }
+  }
+  &__text { display: flex; flex-direction: column; gap: 8px; padding: 24px; }
+  &__bio { margin-top: 4px; line-height: 1.4; color: var(--clr-primary-500); }
+}

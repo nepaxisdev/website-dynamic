@@ -1,14 +1,15 @@
 import { Button } from '@/frontend/components/Button'
 import { CtaSection } from '@/frontend/components/CtaSection'
-import { Icon } from '@/frontend/components/Icon'
+import { CompareTable } from '@/frontend/components/CompareTable'
 import { StaticImg } from '@/frontend/components/Img'
 import { LiveClock } from '@/frontend/components/LiveClock'
-import { NumCard } from '@/frontend/components/cards/NumCard'
 import { PackageCard } from '@/frontend/components/cards/PackageCard'
+import { ProblemCard } from '@/frontend/components/cards/ProblemCard'
 import { FaqSection } from '@/frontend/components/sections/FaqSection'
+import { ProcessSection } from '@/frontend/components/sections/ProcessSection'
 import { ServicesGrid } from '@/frontend/components/sections/ServicesGrid'
-import { COMPARISON, HERO, HOME_FAQ, PAIN_POINTS, PROCESS, SECTORS, STARTING_POINTS, VALUE_PROPS } from '@/frontend/content/home'
-import { serviceSummaries } from '@/frontend/content/services'
+import { COMPARISON, HERO, HOME_CTA, HOME_FAQ, HOME_SERVICES, OFFICES, PAIN_POINTS, PROCESS, SECTORS, STARTING_POINTS, VALUE_PROPS } from '@/frontend/content/home'
+import { resolveHref, serviceSummaries } from '@/frontend/content/services'
 import { getServices } from '@/frontend/lib/payload'
 import { getSite } from '@/frontend/lib/site'
 
@@ -22,6 +23,7 @@ const LOGOS = [
 
 export default async function HomePage() {
   const [site, services] = await Promise.all([getSite(), getServices()])
+  const summaries = serviceSummaries(services)
 
   return (
     <>
@@ -43,9 +45,16 @@ export default async function HomePage() {
                 Chat on WhatsApp
               </Button>
             </div>
+            <p className="hero__note t-small">{HERO.note}</p>
+          </div>
+          <div className="hero__offices">
+            <h2 className="h-section" data-reveal="split">
+              {OFFICES.title}
+            </h2>
+            <p>{OFFICES.sub}</p>
           </div>
           <div className="hero__cards" data-reveal="stagger">
-            {HERO.locations.map((loc, i) => (
+            {OFFICES.locations.map((loc, i) => (
               <article key={loc.key} className="loc-card">
                 <div className="loc-card__top">
                   <div className="loc-card__bg">
@@ -53,7 +62,7 @@ export default async function HomePage() {
                   </div>
                   <div>
                     <p className="loc-card__label">{loc.label}</p>
-                    <h2 className="loc-card__city">{loc.city}</h2>
+                    <h3 className="loc-card__city">{loc.city}</h3>
                   </div>
                   <LiveClock timeZone={loc.timeZone} label={loc.city} />
                 </div>
@@ -89,21 +98,15 @@ export default async function HomePage() {
       {/* Pain points */}
       <section className="section section--soft section--line-bottom pain" data-theme="light">
         <div className="container">
-          <h2 className="h-section pain__title" data-reveal="split">
-            {PAIN_POINTS.title} <span className="c-accent">{PAIN_POINTS.accent}</span>
-          </h2>
+          <div className="pain__title">
+            <h2 className="h-section" data-reveal="split">
+              {PAIN_POINTS.title} <span className="c-accent">{PAIN_POINTS.accent}</span>
+            </h2>
+            <p>{PAIN_POINTS.sub}</p>
+          </div>
           <div className="grid grid--4" data-reveal="stagger">
             {PAIN_POINTS.items.map((p) => (
-              <article key={p.title} className="pain__card">
-                <div className="pain__problem">
-                  <h3 className="t-title">{p.title}</h3>
-                  <p className="t-small">{p.desc}</p>
-                </div>
-                <div className="pain__fix">
-                  <Icon name="square-arrow-down" className="pain__arrow" />
-                  {p.fix}
-                </div>
-              </article>
+              <ProblemCard key={p.title} title={p.title} description={p.desc} fix={p.fix} link={{ ...p.link, href: resolveHref(p.link.href, summaries) }} />
             ))}
           </div>
           <div className="section__footer">
@@ -128,34 +131,7 @@ export default async function HomePage() {
               Learn More About Us
             </Button>
           </div>
-          <div className="compare__scroll" data-reveal="fade">
-            <table className="compare__table">
-              <colgroup>
-                {COMPARISON.columns.map((c, i) => (
-                  <col key={i} />
-                ))}
-              </colgroup>
-              <thead>
-                <tr>
-                  {COMPARISON.columns.map((c, i) => (
-                    <th key={i} scope="col">
-                      {c || <span className="sr-only">Criteria</span>}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {COMPARISON.rows.map(([label, ...cells]) => (
-                  <tr key={label}>
-                    <th scope="row">{label}</th>
-                    {cells.map((c, i) => (
-                      <td key={i}>{c}</td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <CompareTable columns={COMPARISON.columns} rows={COMPARISON.rows} />
         </div>
       </section>
 
@@ -177,34 +153,18 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-      <div className="band" data-theme="light">
-        <div className="container">
-          <h2 className="h-section band__title" data-reveal="split">
-            {PROCESS.title}
-          </h2>
-          <p className="t-small band__text">{PROCESS.sub}</p>
-        </div>
-      </div>
-      <section className="section section--grey process" data-theme="light" aria-label="How we work">
-        <div className="container">
-          <div className="process__grid" data-reveal="stagger">
-            {PROCESS.steps.map((s, i) => (
-              <NumCard key={s.title} index={i + 1} title={s.title} description={s.desc} />
-            ))}
-          </div>
-        </div>
-      </section>
+      <ProcessSection id="process" title={PROCESS.title} sub={PROCESS.sub} steps={PROCESS.steps} />
 
       {/* Services */}
       <section id="services" className="section" data-theme="light">
         <div className="container">
-          <div className="section__head section__head--split">
+          <div className="section__head services-head">
             <h2 className="h-section" data-reveal="split">
-              One partner for everything digital
+              {HOME_SERVICES.title}
             </h2>
-            <p className="t-small c-grey">Our Services</p>
+            <p>{HOME_SERVICES.sub}</p>
           </div>
-          <ServicesGrid services={serviceSummaries(services)} />
+          <ServicesGrid services={summaries} />
           <div className="section__footer">
             <Button href="/services" variant="secondary" icon="circle-arrow-right">
               View all our services
@@ -214,7 +174,7 @@ export default async function HomePage() {
       </section>
 
       {/* Starting points */}
-      <section className="section section--grey section--line-top starts" data-theme="light">
+      <section id="starting-points" className="section section--grey section--line-top starts" data-theme="light">
         <div className="container">
           <div className="section__head section__head--center">
             <h2 className="h-section" data-reveal="split">
@@ -246,11 +206,10 @@ export default async function HomePage() {
       {/* Sectors */}
       <section className="section section--dark" data-theme="dark">
         <div className="container">
-          <div className="sectors__head">
+          <div className="section__head">
             <h2 className="h-section" data-reveal="split">
               {SECTORS.title}
             </h2>
-            <p className="t-body-lg">{SECTORS.sub}</p>
           </div>
           <div className="grid grid--4" data-reveal="stagger">
             {SECTORS.items.map((s) => (
@@ -269,7 +228,7 @@ export default async function HomePage() {
       </section>
 
       <FaqSection title={HOME_FAQ.title} items={HOME_FAQ.items} />
-      <CtaSection />
+      <CtaSection submitLabel={HOME_CTA.submitLabel} />
     </>
   )
 }
