@@ -50,3 +50,14 @@
   &__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   &__links { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
 }
+
+// Services page: "In brief" heading beside its text
+.brief__head { @include up($bp-lg) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 635px); align-items: end; } }
+
+// About page team
+.team__group {
+  display: grid;
+  gap: 16px;
+  & + & { margin-top: var(--stack-gap); }
+}
+.team-card__bio { line-height: 1.4; color: var(--clr-primary-500); }

@@ -3,14 +3,18 @@ import type { Site, SocialKey } from '../lib/site'
 import { Icon, type IconName } from './Icon'
 import { NewsletterForm } from './forms/NewsletterForm'
 
+// WhatsApp Automation only shows once its page exists in the CMS (`services`)
 const SERVICE_LINKS = [
-  { label: 'AI & Automation', href: '/services/ai-automation' },
-  { label: 'Web Development Services', href: '/services/web-development' },
-  { label: 'Ecommerce Development', href: '/services/web-development' },
-  { label: 'Mobile App Development', href: '/services/mobile-app-development' },
-  { label: 'Custom Software Development', href: '/services/custom-software' },
-  { label: 'Digital Marketing', href: '/services/digital-marketing' },
+  { label: 'AI & Automation', slug: 'ai-automation' },
+  { label: 'WhatsApp Automation', slug: 'whatsapp-automation' },
+  { label: 'Web Development', slug: 'web-development' },
+  { label: 'Mobile App Development', slug: 'mobile-app-development' },
+  { label: 'Custom Software Development', slug: 'custom-software' },
+  { label: 'Cloud and DevOps', slug: 'cloud-devops' },
+  { label: 'Digital Marketing', slug: 'digital-marketing' },
 ]
+
+const WE_SERVE = ['Dubai', 'Abu Dhabi', 'Sharjah', 'Across the GCC']
 
 const QUICK_LINKS = [
   { label: 'About Us', href: '/about' },
@@ -21,7 +25,7 @@ const QUICK_LINKS = [
 
 const SOCIAL_ORDER: SocialKey[] = ['linkedin', 'x', 'facebook', 'whatsapp', 'instagram', 'youtube']
 
-export function Footer({ site }: { site: Site }) {
+export function Footer({ site, serviceSlugs }: { site: Site; serviceSlugs: string[] }) {
   return (
     <footer className="site-footer" data-theme="light">
       <div className="container site-footer__inner">
@@ -82,9 +86,9 @@ export function Footer({ site }: { site: Site }) {
             <nav className="site-footer__row" aria-label="Services">
               <h2 className="site-footer__label t-label">Services</h2>
               <ul className="site-footer__list">
-                {SERVICE_LINKS.map((l) => (
-                  <li key={l.label}>
-                    <Link href={l.href}>{l.label}</Link>
+                {SERVICE_LINKS.filter((l) => serviceSlugs.includes(l.slug)).map((l) => (
+                  <li key={l.slug}>
+                    <Link href={`/services/${l.slug}`}>{l.label}</Link>
                   </li>
                 ))}
               </ul>
@@ -100,13 +104,21 @@ export function Footer({ site }: { site: Site }) {
               </ul>
             </nav>
             <div className="site-footer__row">
+              <h2 className="site-footer__label t-label">We serve</h2>
+              <ul className="site-footer__list">
+                {WE_SERVE.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="site-footer__row">
               <h2 className="site-footer__label t-label">Newsletter</h2>
               <NewsletterForm />
             </div>
           </div>
         </div>
         <p className="site-footer__copy">
-          © Nepaxis Technologies, LLC | {new Date().getFullYear()} · <Link href="/privacy-policy">Privacy Policy</Link> · <Link href="/terms-of-service">Terms of Service</Link>
+          © Nepaxis Technologies, LLC | {new Date().getFullYear()} · TRN: 105201238000001 · <Link href="/privacy-policy">Privacy Policy</Link> · <Link href="/terms-of-service">Terms of Service</Link>
         </p>
       </div>
     </footer>

@@ -31,6 +31,18 @@ export const toSummary = (s: Service): ServiceSummary => ({
 /** Services from the CMS, or the design copy when none exist yet. */
 export const serviceSummaries = (services: Service[]) => (services.length ? services.map(toSummary) : SERVICE_FALLBACKS)
 
+/**
+ * Turns the "service:<slug>" and "booking" targets used in page copy into real links.
+ * WhatsApp Automation falls back to AI & Automation until its page exists in the CMS.
+ */
+export function resolveHref(href: string, services: ServiceSummary[], bookingUrl = '/contact') {
+  if (href === 'booking') return bookingUrl
+  if (!href.startsWith('service:')) return href
+  const slug = href.slice('service:'.length)
+  if (services.some((s) => s.slug === slug)) return `/services/${slug}`
+  return slug === 'whatsapp-automation' ? '/services/ai-automation' : '/services'
+}
+
 export const serviceOptions = (services: ServiceSummary[]) => [
   ...services.map((s) => ({ value: s.title, label: s.title })),
   { value: 'Not sure yet', label: 'Not sure yet' },

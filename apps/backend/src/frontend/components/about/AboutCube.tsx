@@ -18,11 +18,11 @@ const LERP_FACTOR = 0.05
 const SCROLL_DAMPENING = 0.1
 
 const FACES = [
-  { side: 'right', text: 'Development' },
-  { side: 'front', text: 'Design' },
-  { side: 'left', text: 'Cloud Services' },
-  { side: 'back', text: 'Marketing' },
-  { side: 'top', text: 'Consulting & Support' },
+  { side: 'right', text: 'Web & Mobile Apps' },
+  { side: 'front', text: 'AI & Automation' },
+  { side: 'left', text: 'Cloud & DevOps' },
+  { side: 'back', text: 'Digital Marketing' },
+  { side: 'top', text: 'Custom Software' },
 ] as const
 
 export function AboutCube() {

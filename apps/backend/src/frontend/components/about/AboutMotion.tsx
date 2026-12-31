@@ -80,6 +80,8 @@ export function AboutMotion({ className, children }: { className?: string; child
       const whyText = split('.about__why-paragraph', { type: 'lines' })
       if (whyText) why.from(whyText.lines, { opacity: 0, yPercent: 60, duration: 1, stagger: 0.1, ease: 'power2.out' }, 0.6)
 
+      gsap.from(q('.about__founder'), { opacity: 0, y: 24, duration: 0.8, ease: 'power2.out', scrollTrigger: { trigger: q('.about__founder')[0], start: 'top 85%', once: true } })
+
       // Nepal
       gsap
         .timeline({ scrollTrigger: { trigger: q('.about__nepal')[0], start: 'top 50%', once: true } })
@@ -101,17 +103,6 @@ export function AboutMotion({ className, children }: { className?: string; child
       builders.from(cubes, { opacity: 0, xPercent: -50, duration: 0.6, stagger: { amount: 0.2 }, ease: 'circ.out' }, 0.3)
       const buildersTitle = split('.about__builders-title', { type: 'lines,words,chars' })
       if (buildersTitle) builders.from(buildersTitle.chars, { opacity: 0, yPercent: 100, ease: 'power3.out', stagger: { amount: 0.5, from: 'end' } }, 0.6)
-
-      // What we build
-      gsap.from(q('.about__build-title'), { opacity: 0, yPercent: -10, duration: 0.6, scrollTrigger: { trigger: q('.about__build')[0], start: 'top 80%', once: true } })
-      gsap.from(q('.about__what-card'), {
-        opacity: 0,
-        xPercent: 10,
-        duration: 0.4,
-        ease: 'sine.out',
-        stagger: { each: 0.1, from: 'random' },
-        scrollTrigger: { trigger: q('.about__what')[0], start: 'top 80%', once: true },
-      })
 
       // Approach lines fill in as you scroll
       q('.about__approach-line').forEach((line) => {
@@ -139,7 +130,7 @@ export function AboutMotion({ className, children }: { className?: string; child
 
     // Capability hover images: only with a real mouse
     mm.add('(hover: hover) and (pointer: fine) and (min-width: 768px)', () => {
-      const floating = initFloatingImages(el.querySelector('.cap-table--md'))
+      const floating = initFloatingImages(el.querySelector('.about__services'))
       return () => floating?.destroy()
     })
 
