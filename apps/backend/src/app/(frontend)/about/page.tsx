@@ -6,6 +6,7 @@ import { AboutMotion } from '@/frontend/components/about/AboutMotion'
 import { CUBES_SVG, DIAMONDS_SVG, NEPAL_SVG, WORDMARK_SVG } from '@/frontend/components/about/svgs'
 import { CtaSection } from '@/frontend/components/CtaSection'
 import { FactGrid } from '@/frontend/components/FactGrid'
+import { StaticImg } from '@/frontend/components/Img'
 import { FaqSection } from '@/frontend/components/sections/FaqSection'
 import { ABOUT } from '@/frontend/content/about'
 import { SERVICE_FALLBACKS } from '@/frontend/content/services'
@@ -189,9 +190,13 @@ export default async function AboutPage() {
               <h3 className="t-label">{g.name}</h3>
               <div className="grid grid--3" data-reveal="stagger">
                 {g.people.map((p) => (
-                  <article key={p.name} className="num-card team-card">
-                    <p className="t-small c-grey">{p.role}</p>
-                    <div className="num-card__text">
+                  <article key={p.name} className="team-card">
+                    {/* An empty panel holds the space until a photo is supplied */}
+                    <div className="team-card__photo">
+                      {p.photo && <StaticImg name={p.photo} width={1200} height={1600} alt={p.name} sizes="(min-width: 1200px) 417px, (min-width: 768px) 50vw, 100vw" />}
+                    </div>
+                    <div className="team-card__text">
+                      <p className="t-small c-grey">{p.role}</p>
                       <h4 className="t-title">{p.name}</h4>
                       <p className="team-card__bio">{p.bio}</p>
                     </div>

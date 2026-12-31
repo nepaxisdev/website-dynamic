@@ -78,17 +78,17 @@ export const ABOUT = {
       {
         name: 'Co-founders',
         people: [
-          { name: 'Prakash Luitel', role: 'Co-founder', bio: 'Based in Dubai, Prakash works directly with clients across the UAE, from the first conversation to long-term partnership.' },
-          { name: 'Menuka KC', role: 'Co-founder', bio: "Menuka oversees Nepaxis's day-to-day operations and leads the team, making sure everything runs smoothly across Dubai and Kathmandu." },
-          { name: 'Amar Ratna Shakya', role: 'Co-founder', bio: 'A senior technology specialist, Amar guides the technical direction behind every Nepaxis project.' },
+          { name: 'Prakash Luitel', photo: null, role: 'Co-founder', bio: 'Based in Dubai, Prakash works directly with clients across the UAE, from the first conversation to long-term partnership.' },
+          { name: 'Menuka KC', photo: 'team/menuka', role: 'Co-founder', bio: "Menuka oversees Nepaxis's day-to-day operations and leads the team, making sure everything runs smoothly across Dubai and Kathmandu." },
+          { name: 'Amar Ratna Shakya', photo: 'team/amar', role: 'Co-founder', bio: 'A senior technology specialist, Amar guides the technical direction behind every Nepaxis project.' },
         ],
       },
       {
         name: 'Team',
         people: [
-          { name: 'Sayal Vaidya', role: 'Tech Lead', bio: 'With more than 10 years of experience, Sayal leads the engineering team in Kathmandu and makes sure every product is secure, scalable and easy to maintain.' },
-          { name: 'Masum Shrestha', role: 'Project Manager', bio: 'With more than 3 years of experience, Masum keeps every project on track, on time and on budget, and keeps clients updated at every step.' },
-          { name: 'Anu Bhattarai', role: 'Digital Marketing Lead', bio: 'Anu leads SEO, social media and digital campaigns that help Nepaxis and its clients reach the right customers.' },
+          { name: 'Sayal Vaidya', photo: 'team/sayal', role: 'Tech Lead', bio: 'With more than 10 years of experience, Sayal leads the engineering team in Kathmandu and makes sure every product is secure, scalable and easy to maintain.' },
+          { name: 'Masum Shrestha', photo: 'team/masum', role: 'Project Manager', bio: 'With more than 3 years of experience, Masum keeps every project on track, on time and on budget, and keeps clients updated at every step.' },
+          { name: 'Anu Bhattarai', photo: 'team/anu', role: 'Digital Marketing Lead', bio: 'Anu leads SEO, social media and digital campaigns that help Nepaxis and its clients reach the right customers.' },
         ],
       },
     ],

@@ -1,6 +1,6 @@
 export type Fact = { label: string; value: string; big?: boolean }
 
-/** Key facts as square tiles (the about page's "What we build" tiles). `big` sets the value as a large figure. */
+/** Key facts in a grid: internal lines only on dark sections, bordered tiles with `light`. `big` sets the value as a large figure. */
 export function FactGrid({ facts, light }: { facts: Fact[]; light?: boolean }) {
   return (
     <dl className={`fact-grid${light ? ' fact-grid--light' : ''}`} data-reveal="stagger">
