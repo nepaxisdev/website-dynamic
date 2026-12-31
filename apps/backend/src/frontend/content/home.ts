@@ -75,7 +75,6 @@ export const PROCESS = {
 
 export const HOME_SERVICES = {
   title: 'Software and App Development Services in Dubai',
-  label: 'What we do',
   sub: 'Start with one service. Add more as you grow. Same team, same standards.',
 }
 

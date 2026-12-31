@@ -158,14 +158,11 @@ export default async function HomePage() {
       {/* Services */}
       <section id="services" className="section" data-theme="light">
         <div className="container">
-          <div className="section__head section__head--split">
+          <div className="section__head services-head">
             <h2 className="h-section" data-reveal="split">
               {HOME_SERVICES.title}
             </h2>
-            <div className="services-intro">
-              <p className="t-small c-grey">{HOME_SERVICES.label}</p>
-              <p>{HOME_SERVICES.sub}</p>
-            </div>
+            <p>{HOME_SERVICES.sub}</p>
           </div>
           <ServicesGrid services={summaries} />
           <div className="section__footer">
