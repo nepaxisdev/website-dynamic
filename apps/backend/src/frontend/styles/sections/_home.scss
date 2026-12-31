@@ -8,11 +8,9 @@
   &__offices {
     display: grid;
     gap: 16px;
-    margin-bottom: var(--stack-gap);
-    padding-top: var(--stack-gap);
-    border-top: 1px solid var(--clr-primary-600);
-    p { color: var(--clr-primary-300); }
-    @include up($bp-lg) { grid-template-columns: minmax(0, 1fr) minmax(0, 635px); align-items: end; gap: 20px; }
+    margin-block: calc(var(--stack-gap) * 2) var(--stack-gap);
+    h2 { text-wrap: balance; }
+    p { max-width: 635px; color: var(--clr-primary-300); }
   }
   &__cards { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); @include up($bp-lg) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 }
